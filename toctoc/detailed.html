@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toc Toc — a knock when it matters</title>
+<meta name="description" content="Concept prototype: named neighbours check on isolated older people when an alert is issued, and help with everyday things in between.">
+<meta name="theme-color" content="#224c3d">
+<style>
+/* Hallmark · macrostructure: Workbench · tone: soft-utilitarian · anchor hue: green 165
+ * theme: preserved from the team's "nearby" draft (paper / forest green / lilac)
+ * pre-emit critique: P4 H4 E4 S5 R4 V4
+ */
+:root{
+  --color-paper:oklch(98.6% .006 115);
+  --color-paper-2:oklch(96.2% .01 120);
+  --color-card:oklch(100% 0 0);
+  --color-ink:oklch(33% .045 165);
+  --color-green:oklch(37% .062 165);
+  --color-green-soft:oklch(92% .035 150);
+  --color-muted:oklch(49% .025 160);
+  --color-line:oklch(89% .014 150);
+  --color-lilac:oklch(92.5% .032 300);
+  --color-lilac-deep:oklch(55% .13 300);
+  --color-yellow:oklch(92.5% .085 100);
+  --color-ok:oklch(60% .13 150);
+  --color-wait:oklch(80% .14 82);
+  --color-alert:oklch(60% .19 32);
+  --color-alert-soft:oklch(94% .035 40);
+  --color-block:oklch(94.5% .014 110);
+  --color-building:oklch(91% .018 105);
+  --color-park:oklch(90% .06 145);
+  --color-street:oklch(99.5% .003 110);
+  --color-focus:oklch(55% .13 300);
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:72px;
+  --radius-sm:8px;--radius-md:14px;--radius-lg:24px;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --dur:180ms;
+  --text-base:17px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:var(--text-base)/1.55 var(--font-body)}
+body.large{--text-base:20px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;font-style:normal;line-height:1.1;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere;min-width:0}
+h1{font-size:clamp(2.3rem,6vw,4.1rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+h3{font-size:1.25rem;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--space-lg)}
+.skip{position:absolute;left:var(--space-md);top:-80px;background:var(--color-card);padding:var(--space-sm) var(--space-md);border-radius:var(--radius-sm)}
+.skip:focus{top:var(--space-sm)}
+.muted{color:var(--color-muted)}
+.small{font-size:.86em}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--color-paper);border-bottom:1px solid var(--color-line)}
+.bar{display:flex;align-items:center;gap:var(--space-lg);min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.35rem var(--font-body);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{color:var(--color-lilac-deep)}
+.nav{display:flex;gap:var(--space-lg);margin-left:auto;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent;transition:border-color var(--dur) var(--ease-out)}
+.nav a:hover{border-color:var(--color-green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border:2px solid var(--color-green);background:var(--color-green);color:var(--color-paper);padding:10px 18px;border-radius:var(--radius-sm);font-weight:700;text-decoration:none;transition:transform var(--dur) var(--ease-out),background var(--dur) var(--ease-out)}
+.btn:hover{background:var(--color-ink)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--color-green)}
+.btn.ghost:hover{background:var(--color-green-soft)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:.88rem}
+@media (max-width:860px){.nav a{display:none}}
+
+/* hero */
+.hero{padding:var(--space-xl) 0 var(--space-lg)}
+.hero p{max-width:60ch;margin-top:var(--space-md);font-size:1.12em;color:var(--color-muted)}
+.hero h1 b{font-weight:500;color:var(--color-lilac-deep)}
+
+/* workbench */
+.bench{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--space-lg);align-items:start}
+@media (max-width:980px){.bench{grid-template-columns:minmax(0,1fr)}}
+.triggers{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-lg) 0 var(--space-md)}
+.trigger{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1.5px solid var(--color-line);background:var(--color-card);padding:9px 14px;border-radius:999px;font-weight:700;font-size:.92rem;transition:border-color var(--dur) var(--ease-out),background var(--dur) var(--ease-out)}
+.trigger svg{width:18px;height:18px;flex:none}
+.trigger:hover{border-color:var(--color-green)}
+.trigger[aria-pressed="true"]{background:var(--color-green);border-color:var(--color-green);color:var(--color-paper)}
+.mapcard{background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-lg);overflow:hidden}
+#map{display:block;width:100%;height:auto;background:var(--color-paper-2)}
+.maphead{display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;justify-content:space-between;padding:var(--space-md) var(--space-lg);border-bottom:1px solid var(--color-line)}
+.banner{display:flex;align-items:center;gap:10px;font-weight:700}
+.banner i{width:12px;height:12px;border-radius:50%;background:var(--color-muted);flex:none}
+.banner[data-level="alert"] i{background:var(--color-alert)}
+.banner[data-level="calm"] i{background:var(--color-ok)}
+.counts{display:flex;gap:var(--space-md);font-size:.9rem;font-weight:700}
+.counts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.dot.seen{background:var(--color-ok)}.dot.pending{background:var(--color-wait)}.dot.esc{background:var(--color-alert)}.dot.idle{background:var(--color-line)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--space-md);padding:var(--space-md) var(--space-lg);border-top:1px solid var(--color-line);font-size:.85rem;color:var(--color-muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* map marks */
+.block{fill:var(--color-block)}.bld{fill:var(--color-building)}.park{fill:var(--color-park)}
+.street-label{font:700 11px var(--font-body);fill:var(--color-muted);letter-spacing:.06em;text-transform:uppercase}
+.place rect{fill:var(--color-card);stroke:var(--color-green);stroke-width:1.5}
+.place text{font:700 12px var(--font-body);fill:var(--color-ink)}
+.place .glyph{fill:none;stroke:var(--color-green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.place.hot rect{fill:var(--color-yellow)}
+.link{stroke:var(--color-line);stroke-width:2;stroke-dasharray:3 6;fill:none;transition:stroke var(--dur) var(--ease-out)}
+.link[data-state="active"]{stroke:var(--color-wait);stroke-width:3.5;stroke-dasharray:6 6}
+.link[data-state="done"]{stroke:var(--color-ok);stroke-width:3.5;stroke-dasharray:none}
+.link[data-state="fail"]{stroke:var(--color-alert);stroke-width:3.5;stroke-dasharray:2 7}
+.res{cursor:pointer}
+.res circle.body{fill:var(--color-card);stroke:var(--color-ink);stroke-width:2.5;transition:fill var(--dur) var(--ease-out)}
+.res text.ini{font:700 15px var(--font-body);fill:var(--color-ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.res text.nm{font:700 12px var(--font-body);fill:var(--color-ink);text-anchor:middle}
+.res .halo{fill:none;stroke:var(--color-lilac-deep);stroke-width:3;opacity:0}
+.res[aria-pressed="true"] .halo{opacity:1}
+.res[data-status="pending"] circle.body,.res[data-status="asked"] circle.body{fill:var(--color-wait)}
+.res[data-status="seen"] circle.body{fill:var(--color-ok)}
+.res[data-status="seen"] text.ini,.res[data-status="sos"] text.ini,.res[data-status="escalated"] text.ini{fill:var(--color-card)}
+.res[data-status="need"] circle.body{fill:var(--color-green-soft)}
+.res[data-status="escalated"] circle.body,.res[data-status="sos"] circle.body{fill:var(--color-alert)}
+.res[data-status="new"] circle.body{stroke-dasharray:4 4;fill:var(--color-paper-2)}
+.res:focus-visible{outline:none}.res:focus-visible .halo{opacity:1}
+.nei circle{fill:var(--color-lilac);stroke:var(--color-lilac-deep);stroke-width:2}
+.nei text{font:700 10px var(--font-body);fill:var(--color-ink);text-anchor:middle;dominant-baseline:central}
+.nei text.nn{font-weight:400;font-size:11px;fill:var(--color-muted);dominant-baseline:auto}
+.nei[data-on="1"] circle{fill:var(--color-lilac-deep)}.nei[data-on="1"] text.ni{fill:var(--color-card)}
+
+/* side panel */
+.panel{background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.panel + .panel{margin-top:var(--space-md)}
+.panel h3{margin-bottom:var(--space-sm)}
+.steps{list-style:none;margin:var(--space-md) 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--color-paper-2);border-left:4px solid var(--color-line);font-size:.93rem}
+.steps li time{font-weight:700;font-variant-numeric:tabular-nums}
+.steps li[data-kind="ok"]{border-left-color:var(--color-ok)}
+.steps li[data-kind="wait"]{border-left-color:var(--color-wait)}
+.steps li[data-kind="alert"]{border-left-color:var(--color-alert);background:var(--color-alert-soft)}
+.steps li[data-kind="info"]{border-left-color:var(--color-lilac-deep)}
+.steps li.new{animation:rise var(--dur) var(--ease-out)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.controls{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+.progress{height:4px;background:var(--color-line);border-radius:2px;margin:var(--space-md) 0 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--color-green);transition:width var(--dur) var(--ease-out)}
+.person-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:var(--space-md) 0 0;font-size:.93rem}
+.person-card dt{color:var(--color-muted)}.person-card dd{margin:0;font-weight:700}
+
+/* sections */
+section{padding:var(--space-2xl) 0 0}
+.intro{max-width:62ch;margin-bottom:var(--space-lg)}
+.intro p{margin-top:var(--space-sm);color:var(--color-muted)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-md)}
+.case{background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-lg);display:flex;flex-direction:column;gap:var(--space-sm)}
+.case .who{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--color-lilac);display:grid;place-items:center;font-weight:700;flex:none}
+.avatar.g{background:var(--color-green-soft)}.avatar.y{background:var(--color-yellow)}
+.case p{font-size:.95rem;color:var(--color-muted);flex:1}
+.case .btn{align-self:flex-start;margin-top:var(--space-sm)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--color-paper-2);border:1px solid var(--color-line);white-space:nowrap}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-xl);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}
+@media (max-width:520px){.services{grid-template-columns:minmax(0,1fr)}}
+.service{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--color-card);border:1.5px solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-md);transition:border-color var(--dur) var(--ease-out)}
+.service:hover{border-color:var(--color-green)}
+.service[aria-pressed="true"]{border-color:var(--color-green);background:var(--color-green-soft)}
+.service svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--color-green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service strong{display:block}.service small{color:var(--color-muted);font-size:.86rem}
+.request{background:var(--color-lilac);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.request ol{margin:var(--space-md) 0;padding-left:1.2em;display:grid;gap:8px}
+.note{font-size:.86rem;color:var(--color-muted);margin-top:var(--space-sm)}
+
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-sm);margin-bottom:var(--space-lg)}
+.door{border-top:3px solid var(--color-green);padding:var(--space-md) 0}
+.door strong{display:block;margin-bottom:4px}.door span{font-size:.92rem;color:var(--color-muted)}
+form.signup{display:grid;gap:var(--space-md);background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-lg)}
+label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+input[type=text],select{padding:11px 12px;border:1.5px solid var(--color-line);border-radius:var(--radius-sm);background:var(--color-paper);width:100%;min-width:0}
+input[type=text]:hover,select:hover{border-color:var(--color-muted)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md)}
+@media (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--color-green)}
+.fridge{background:var(--color-yellow);border-radius:var(--radius-md);padding:var(--space-lg);position:relative;box-shadow:0 10px 24px -14px var(--color-ink)}
+.fridge::before{content:"";position:absolute;top:-9px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--color-alert)}
+.fridge h3{font-size:1.5rem}
+.fridge ul{list-style:none;margin:var(--space-md) 0;padding:0;display:grid;gap:12px}
+.fridge li{display:flex;gap:12px;align-items:center;font-weight:700}
+.fridge .avatar{background:var(--color-card);width:52px;height:52px;font-size:1.1rem}
+.fridge .phone{font:700 1.5rem var(--font-body);letter-spacing:.02em}
+.fridge small{display:block;font-weight:400;color:var(--color-ink)}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--space-md)}
+.view{background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:var(--space-lg)}
+.view h3{margin-bottom:var(--space-sm)}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--color-line);font-size:.93rem}
+.q div{display:flex;gap:6px;flex:none}
+.q button{border:1.5px solid var(--color-line);background:var(--color-paper);border-radius:var(--radius-sm);padding:4px 10px;font-weight:700;white-space:nowrap}
+.q button[aria-pressed="true"]{background:var(--color-green);border-color:var(--color-green);color:var(--color-paper)}
+.q button.bad[aria-pressed="true"]{background:var(--color-alert);border-color:var(--color-alert)}
+.result{margin-top:var(--space-md);padding:12px;border-radius:var(--radius-sm);background:var(--color-paper-2);font-size:.93rem;min-height:3.2em}
+.msg{background:var(--color-green-soft);border-radius:var(--radius-md) var(--radius-md) var(--radius-md) 2px;padding:12px 14px;font-size:.95rem;margin-top:var(--space-sm)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--color-line)}
+th{color:var(--color-muted);font-weight:400}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-lg);margin:var(--space-lg) 0}
+.fact strong{display:block;font:500 clamp(2rem,4.4vw,3rem)/1 var(--font-display);margin-bottom:8px}
+.fact span{color:var(--color-muted);font-size:.93rem}
+.ladder{counter-reset:l;list-style:none;margin:0;padding:0;display:grid;gap:var(--space-sm)}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.ladder li::before{content:counter(l);width:34px;height:34px;border-radius:50%;background:var(--color-green);color:var(--color-paper);display:grid;place-items:center;font-weight:700}
+.ladder li:last-child::before{background:var(--color-alert)}
+details{border-bottom:1px solid var(--color-line);padding:var(--space-md) 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:var(--space-sm);color:var(--color-muted);max-width:70ch}
+footer{margin-top:var(--space-2xl);border-top:1px solid var(--color-line);padding:var(--space-lg) 0 var(--space-xl);font-size:.88rem;color:var(--color-muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:1ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Toc Toc home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="5" width="24" height="31" rx="3" fill="oklch(37% .062 165)"/><circle cx="26" cy="21" r="2" fill="oklch(92.5% .085 100)"/><path d="M3 14c2 2 2 5 0 7M36.5 14c-2 2-2 5 0 7" stroke="oklch(55% .13 300)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      toc toc<span>.</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#demo">Live demo</a>
+      <a href="#cases">Use cases</a>
+      <a href="#services">Everyday help</a>
+      <a href="#signup">Sign-up</a>
+      <a href="#cities">For cities</a>
+      <button class="btn ghost sm" id="text-size" aria-pressed="false">Larger text</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <h1>When it matters,<br>a neighbour <b>knocks.</b></h1>
+  <p>Toc Toc gives every isolated older person two named neighbours within a short walk. An official alert, a silent morning or a simple request sets a visit in motion. If nobody answers, the city takes over. Older people never need an app.</p>
+</div>
+
+<div class="wrap" id="demo">
+  <div class="triggers" role="group" aria-label="Choose what happens in the neighbourhood" id="triggers"></div>
+  <div class="bench">
+    <div class="mapcard">
+      <div class="maphead">
+        <div class="banner" id="banner" data-level="calm"><i></i><span id="banner-text">A quiet day in the Quartier des Lilas</span></div>
+        <div class="counts" aria-live="polite">
+          <span><i class="dot seen"></i><b id="c-seen">0</b> seen</span>
+          <span><i class="dot pending"></i><b id="c-pending">0</b> waiting</span>
+          <span><i class="dot esc"></i><b id="c-esc">0</b> escalated</span>
+        </div>
+      </div>
+      <svg id="map" viewBox="0 0 900 560" role="group" aria-label="Map of the neighbourhood with residents, their neighbours and partner places"></svg>
+      <div class="legend">
+        <span><i class="dot idle" style="border:2px solid var(--color-ink)"></i> resident</span>
+        <span><i class="dot" style="background:var(--color-lilac);border:2px solid var(--color-lilac-deep)"></i> neighbour in their circle</span>
+        <span><i class="dot pending"></i> visit requested</span>
+        <span><i class="dot seen"></i> seen, all fine</span>
+        <span><i class="dot esc"></i> no answer, escalated</span>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3 id="sc-title">Pick a situation</h3>
+        <p class="muted" id="sc-intro">Choose a trigger above, then step through what happens. Tap any resident on the map to see their circle.</p>
+        <ol class="steps" id="steps" aria-live="polite"></ol>
+        <div class="controls">
+          <button class="btn" id="next">Next step</button>
+          <button class="btn ghost" id="restart">Restart</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <div class="panel person-card" id="person" aria-live="polite">
+        <h3 id="p-name">Madeleine Dubois, 82</h3>
+        <p class="muted small" id="p-sub">3rd floor, no lift · signed up at Pharmacie des Lilas</p>
+        <dl id="p-dl"></dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Six situations, one loop.</h2>
+      <p>Trigger, named neighbour, a check at the door, then confirmed or escalated. Open any story on the map.</p>
+    </div>
+    <div class="cases" id="case-grid"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Between alerts, the small things.</h2>
+      <p>The same circle helps with everyday errands. That keeps neighbours familiar, so the knock in a heatwave is not a stranger's.</p>
+    </div>
+    <div class="split">
+      <div class="services" id="service-grid" role="group" aria-label="Choose a kind of help"></div>
+      <div class="request">
+        <h3 id="rq-title">Groceries &amp; errands</h3>
+        <p id="rq-text">Madeleine phones the Toc Toc line or tells Lea in the stairwell. No app on her side.</p>
+        <ol id="rq-steps"></ol>
+        <button class="btn" id="rq-show">Show this request on the map</button>
+        <p class="note">Heavier needs are handed to existing local services: meal delivery, home care, the pharmacy's delivery round. Toc Toc connects, it does not replace them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Signed up where they already go.</h2>
+      <p>Existing apps wait for older people to find them. Toc Toc starts at the pharmacy counter, the doctor's desk or the parish hall.</p>
+    </div>
+    <div class="doors">
+      <div class="door"><strong>Partner place</strong><span>Pharmacy, GP, hospital discharge, parish, seniors' club, caretaker. One minute at the counter.</span></div>
+      <div class="door"><strong>Family, from afar</strong><span>A daughter proposes her father. He is phoned and decides himself.</span></div>
+      <div class="door"><strong>City phone line</strong><span>The coordinator fills in the form during the call.</span></div>
+      <div class="door"><strong>Letter from the town hall</strong><span>A reply card in the letter about the municipal register.</span></div>
+      <div class="door"><strong>Worry signal</strong><span>For people nobody signs up. It reaches only the coordinator.</span></div>
+    </div>
+    <div class="split">
+      <form class="signup" id="signup-form" onsubmit="return false" aria-label="Demo sign-up at the pharmacy counter">
+        <h3>At the pharmacy counter</h3>
+        <div class="row2">
+          <label>First name<input type="text" id="f-first" value="Madeleine" autocomplete="off"></label>
+          <label>Family name<input type="text" id="f-last" value="Dubois" autocomplete="off"></label>
+        </div>
+        <div class="row2">
+          <label>Address<input type="text" id="f-addr" value="14 rue des Lilas" autocomplete="off"></label>
+          <label>Floor / door code<input type="text" id="f-floor" value="3rd floor, code 27B" autocomplete="off"></label>
+        </div>
+        <div class="row2">
+          <label>Reach me by
+            <select id="f-channel"><option>Landline call</option><option>SMS</option><option>Card in the window</option><option>Smartphone button</option></select>
+          </label>
+          <label>Someone to tell
+            <select id="f-contact"><option value="Claire (daughter)">Claire, daughter in Lyon</option><option value="the city coordinator">Nobody: the city coordinator</option></select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="f-consent" checked> <span>I agree that two neighbours and the town hall may hold my name, address and phone number. No health details are stored.</span></label>
+        <p class="note">Demo only. Nothing you type is saved or sent.</p>
+      </form>
+      <div>
+        <div class="fridge" aria-label="Preview of the printed fridge card">
+          <h3><span id="k-name">Madeleine</span>, these neighbours may knock:</h3>
+          <ul>
+            <li><span class="avatar">L</span><span>Lea <small>same building, 2 minutes</small></span></li>
+            <li><span class="avatar">P</span><span>Paul <small>across the street, 4 minutes</small></span></li>
+          </ul>
+          <p>Anyone else is not from Toc Toc.</p>
+          <p style="margin-top:var(--space-md)">Questions or worries, any time:</p>
+          <p class="phone">01 00 00 00 00</p>
+          <small id="k-meta">We reach you by landline call · we tell Claire (daughter)</small>
+        </div>
+        <p class="note">The card is printed on the spot and goes on the fridge. It is the whole interface for the older person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="views">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What each person sees.</h2>
+      <p>Three small screens and a piece of card. Try the checklist a neighbour fills in at the door.</p>
+    </div>
+    <div class="views">
+      <div class="view">
+        <h3>Neighbour, at the door</h3>
+        <p class="muted small">Heat alert · Madeleine, 3rd floor</p>
+        <div id="checklist"></div>
+        <div style="margin-top:var(--space-md)"><button class="btn ghost sm" id="no-answer">Nobody answers</button></div>
+        <div class="result" id="check-result" aria-live="polite">Answer the four questions, or tap "Nobody answers".</div>
+      </div>
+      <div class="view">
+        <h3>Family, far away</h3>
+        <p class="muted small">Claire, in Lyon</p>
+        <div class="msg">Your mother was seen at 9:40 by Lea. All fine. Paul is bringing water.</div>
+        <div class="msg">Heat alert continues tomorrow. Lea will knock again before 11:00.</div>
+        <p class="note">No location tracking, no health data. Madeleine chose what Claire may see.</p>
+      </div>
+      <div class="view">
+        <h3>City coordinator</h3>
+        <p class="muted small">Live overview during an alert</p>
+        <table aria-label="Residents and their status">
+          <thead><tr><th>Resident</th><th>Neighbour</th><th>Status</th></tr></thead>
+          <tbody id="dash"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cities">
+  <div class="wrap">
+    <div class="intro">
+      <h2>The registers are growing. The staff is not.</h2>
+      <p>French towns keep registers of vulnerable residents and phone them during alerts. Toc Toc turns that list into visits, and shows who has been seen.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>5,700+</strong><span>heat-related deaths in France in summer 2025, most aged 75 or older. Santé publique France.</span></div>
+      <div class="fact"><strong>750,000</strong><span>older people in France with no contact with family, friends or neighbours. Petits Frères des Pauvres, 2025.</span></div>
+      <div class="fact"><strong>48 hours</strong><span>for the first round of calls to about 10,650 registered Parisians in a heatwave. City of Paris.</span></div>
+    </div>
+    <div class="split">
+      <div>
+        <h3 style="margin-bottom:var(--space-md)">Who steps in, and when</h3>
+        <ol class="ladder">
+          <li><span><b>Lead neighbour</b> is asked to knock before a set time.</span></li>
+          <li><span><b>Second neighbour</b> is asked if the first does not accept.</span></li>
+          <li><span><b>Coordinator</b> phones the resident and the family when nobody answers the door.</span></li>
+          <li><span><b>City staff</b> go to the address.</span></li>
+          <li><span><b>112</b> is called by the person on site. The app shows address, floor and door code. It never calls by itself.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:var(--space-md)">Questions we expect</h3>
+        <details><summary>How are older people protected from fake helpers?</summary><p>Volunteers are identity-checked and sign a charter. They never handle money, keys or bank cards. The fridge card names who may knock, and both sides confirm each visit.</p></details>
+        <details><summary>What data is stored?</summary><p>Name, address, phone, language and one contact person. No diagnoses, no medication. A neighbour sees only the two or three people in their own circle.</p></details>
+        <details><summary>What if someone has no family at all?</summary><p>The city coordinator takes the place of the relative. Over time the neighbours become the person's circle.</p></details>
+        <details><summary>Who pays?</summary><p>The town or its social services, with social landlords and pension insurers as co-funders. It is free for older people and families.</p></details>
+        <details><summary>Does this exist already?</summary><p>Parts of it do: city phone registers, volunteer networks, paid postal visits, check-in apps. Toc Toc links them: sign-up without an app, named neighbours, official alerts as trigger, and every visit confirmed or escalated.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Toc Toc · concept prototype for One Night to Innovate 2026 · SDG 11 and 3</span>
+    <span>People, places, times and the phone number are fictional. Figures are quoted from the named sources.</span>
+  </div>
+</footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const $=s=>document.querySelector(s);
+
+const residents={
+  M:{name:'Madeleine Dubois',age:82,x:372,y:238,sub:'3rd floor, no lift · signed up at Pharmacie des Lilas',circle:['Lea','Paul'],family:'Claire, daughter in Lyon',reach:'Landline call'},
+  H:{name:'Henri Leroy',age:79,x:150,y:84,sub:'Ground floor · signed up by his GP',circle:['Karim','Sofia'],family:'Marc, son in Nantes',reach:'SMS'},
+  A:{name:'André Bernard',age:84,x:742,y:246,sub:'2nd floor · reached through a worry signal',circle:['Inès','M. Petit'],family:'Nobody: the city coordinator',reach:'Card in the window'},
+  R:{name:'Rosa Almeida',age:77,x:762,y:462,sub:'1st floor · signed up at the parish',circle:['Tom','Ana'],family:'Nuno, nephew in Porto',reach:'Landline call (Portuguese)'},
+  Y:{name:'Yvonne Garnier',age:88,x:440,y:470,sub:'6th floor · signed up at hospital discharge',circle:['Nadia','Hugo'],family:'Sylvie, daughter in Lille',reach:'Landline call'},
+  J:{name:'Jean Morel',age:81,x:132,y:468,sub:'1st floor · signed up at the seniors\' club',circle:['Omar','Julie'],family:'Nobody: the city coordinator',reach:'Daily "I\'m fine" call'}
+};
+const neighbours={
+  Lea:{x:420,y:286,min:2,of:'M'},Paul:{x:314,y:204,min:4,of:'M'},
+  Karim:{x:200,y:48,min:3,of:'H'},Sofia:{x:74,y:112,min:5,of:'H'},
+  'Inès':{x:800,y:206,min:2,of:'A'},'M. Petit':{x:690,y:296,min:1,of:'A'},
+  Tom:{x:824,y:424,min:3,of:'R'},Ana:{x:694,y:508,min:4,of:'R'},
+  Nadia:{x:494,y:432,min:1,of:'Y'},Hugo:{x:376,y:514,min:3,of:'Y'},
+  Omar:{x:190,y:426,min:2,of:'J'},Julie:{x:74,y:514,min:4,of:'J'}
+};
+const places=[
+  {id:'pharm',label:'Pharmacie des Lilas',x:296,y:138,g:'M-5 0h10M0-5v10'},
+  {id:'gp',label:'Dr Meunier',x:66,y:160,g:'M-5-4v4a5 5 0 0 0 10 0v-4M0 5v2'},
+  {id:'bakery',label:'Boulangerie',x:520,y:138,g:'M-6 3a6 6 0 0 1 12 0zM-2-1v3M2-1v3'},
+  {id:'parish',label:'Paroisse St-Martin',x:656,y:348,g:'M0-6v12M-4-2h8'},
+  {id:'club',label:'Club des aînés',x:300,y:372,g:'M-5 4v-6h10v6M-5-2l5-4 5 4'},
+  {id:'ccas',label:'Mairie · CCAS',x:66,y:372,g:'M-6 5h12M-5 5v-6M0 5v-6M5 5v-6M-7-1l7-5 7 5z'}
+];
+
+/* ---------- draw the map ---------- */
+const map=$('#map');
+const blocks=[[20,20,210,110],[270,20,320,110],[630,20,250,110],[20,170,210,170],[270,170,320,170],[630,170,250,170],[20,380,210,160],[270,380,320,160],[630,380,250,160]];
+el('rect',{x:0,y:0,width:900,height:560,fill:'var(--color-street)'},map);
+blocks.forEach((b,i)=>{
+  el('rect',{x:b[0],y:b[1],width:b[2],height:b[3],rx:10,class:i===2?'park':'block'},map);
+  if(i===2){[[680,60],[740,90],[800,52],[850,96]].forEach(t=>el('circle',{cx:t[0],cy:t[1],r:13,fill:'var(--color-ok)',opacity:.45},map));return}
+  const cols=Math.floor(b[2]/70),rows=Math.floor(b[3]/60);
+  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){
+    if((c+r+i)%4===3)continue;
+    const w=b[2]/cols,h=b[3]/rows;
+    el('rect',{x:b[0]+c*w+9,y:b[1]+r*h+9,width:w-18,height:h-18,rx:5,class:'bld'},map);
+  }
+});
+[['RUE DES LILAS',760,155,0],['RUE DU MARCHÉ',530,365,0],['RUE HAUTE',250,275,-90],['AVENUE DU PARC',610,275,-90]].forEach(s=>{
+  const t=el('text',{x:s[1],y:s[2],class:'street-label','text-anchor':'middle',transform:`rotate(${s[3]} ${s[1]} ${s[2]})`},map);t.textContent=s[0];
+});
+const gLinks=el('g',{},map),gPlaces=el('g',{},map),gNei=el('g',{},map),gRes=el('g',{},map);
+const linkEls={},resEls={},neiEls={},placeEls={};
+for(const n in neighbours){
+  const nb=neighbours[n],r=residents[nb.of];
+  linkEls[n]=el('line',{x1:nb.x,y1:nb.y,x2:r.x,y2:r.y,class:'link'},gLinks);
+  const g=el('g',{class:'nei'},gNei);neiEls[n]=g;
+  el('circle',{cx:nb.x,cy:nb.y,r:11},g);
+  const t=el('text',{x:nb.x,y:nb.y,class:'ni'},g);t.textContent=n.replace('M. ','')[0];
+  const l=el('text',{x:nb.x,y:nb.y+25,class:'nn'},g);l.textContent=`${n} · ${nb.min} min`;
+}
+places.forEach(p=>{
+  const g=el('g',{class:'place'},gPlaces);placeEls[p.id]=g;
+  const w=p.label.length*7.1+38;
+  el('rect',{x:p.x-14,y:p.y-13,width:w,height:26,rx:13},g);
+  el('path',{d:p.g,class:'glyph',transform:`translate(${p.x} ${p.y})`},g);
+  const t=el('text',{x:p.x+14,y:p.y+4},g);t.textContent=p.label;
+});
+for(const id in residents){
+  const r=residents[id];
+  const g=el('g',{class:'res',tabindex:0,role:'button','aria-pressed':'false','aria-label':`${r.name}, ${r.age}`,'data-status':'idle'},gRes);resEls[id]=g;
+  el('circle',{cx:r.x,cy:r.y,r:25,class:'halo'},g);
+  el('circle',{cx:r.x,cy:r.y,r:18,class:'body'},g);
+  const t=el('text',{x:r.x,y:r.y,class:'ini'},g);t.textContent=r.name[0];
+  const n=el('text',{x:r.x,y:r.y-28,class:'nm'},g);n.textContent=r.name.split(' ')[0];
+  const pick=()=>selectPerson(id);
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+}
+
+/* ---------- scenarios ---------- */
+const icons={
+  heat:'<circle cx="9" cy="9" r="3.5"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.3 3.3l1.4 1.4M13.3 13.3l1.4 1.4M3.3 14.7l1.4-1.4M13.3 4.7l1.4-1.4"/>',
+  cold:'<path d="M9 1v16M2 5l14 8M16 5 2 13"/>',
+  silent:'<path d="M4 3h3l1 4-2 1a8 8 0 0 0 4 4l1-2 4 1v3a2 2 0 0 1-2 2A11 11 0 0 1 2 5a2 2 0 0 1 2-2z"/>',
+  lift:'<rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M9 2v14M5.5 8 6.5 6.5 7.5 8M10.5 10l1 1.5 1-1.5"/>',
+  absent:'<circle cx="9" cy="6" r="3"/><path d="M3 16a6 6 0 0 1 12 0"/>',
+  worry:'<path d="M9 15.5S2.5 11.6 2.5 6.8A3.3 3.3 0 0 1 9 5.6a3.3 3.3 0 0 1 6.5 1.2c0 4.8-6.5 8.7-6.5 8.7z"/>',
+  service:'<path d="M3 7h12l-1.2 8H4.2zM6 7a3 3 0 0 1 6 0"/>'
+};
+const scenarios={
+  heat:{label:'Heat alert',banner:'Orange heat alert · 38 °C expected',level:'alert',
+    intro:'Météo-France issues a heat warning. Every registered resident gets a visit, not a phone call.',
+    init:{},focus:'M',
+    steps:[
+      {t:'08:00',k:'wait',text:'Heat alert issued. All six residents are due a visit before 11:00.',set:{M:'pending',H:'pending',A:'pending',R:'pending',Y:'pending',J:'pending'}},
+      {t:'08:05',k:'info',text:'Each lead neighbour receives a message with name, floor and deadline.',links:{Lea:'active',Karim:'active','Inès':'active',Tom:'active',Nadia:'active',Omar:'active'}},
+      {t:'08:40',k:'ok',text:'Nadia, Tom and Omar have knocked. Yvonne, Rosa and Jean are fine.',set:{Y:'seen',R:'seen',J:'seen'},links:{Nadia:'done',Tom:'done',Omar:'done'}},
+      {t:'09:00',k:'wait',text:'Karim has not accepted. Henri\'s second neighbour, Sofia, is asked.',focus:'H',set:{H:'asked'},links:{Karim:'fail',Sofia:'active'}},
+      {t:'09:40',k:'ok',text:'Lea sees Madeleine: drinking enough, shutters now closed, water running low. Paul brings water. Claire in Lyon gets "seen at 9:40, all fine".',focus:'M',set:{M:'seen'},links:{Lea:'done',Paul:'done'}},
+      {t:'09:45',k:'ok',text:'Inès sees André. He has no family, so the confirmation goes to the city coordinator.',focus:'A',set:{A:'seen'},links:{'Inès':'done'}},
+      {t:'09:50',k:'alert',text:'Sofia knocks at Henri\'s door. No answer. The coordinator phones him and his son: nothing since two days.',focus:'H',set:{H:'escalated'},links:{Sofia:'fail'},place:'ccas'},
+      {t:'10:05',k:'alert',text:'A city staff member arrives and hears a noise inside. She calls 112; the screen shows address, floor and door code.',set:{H:'sos'}},
+      {t:'10:10',k:'info',text:'Result: five of six residents seen within two hours, one escalated to emergency services.'}
+    ]},
+  cold:{label:'Cold snap',banner:'Cold warning · −7 °C tonight',level:'alert',
+    intro:'The same loop in winter. The checklist changes: heating, warm meals, unsafe heaters.',
+    init:{},focus:'Y',
+    steps:[
+      {t:'17:00',k:'wait',text:'Cold warning issued. Visits requested before 20:00.',set:{M:'pending',H:'pending',A:'pending',R:'pending',Y:'pending',J:'pending'}},
+      {t:'17:40',k:'ok',text:'Five residents are seen. Flats are warm.',set:{M:'seen',H:'seen',A:'seen',R:'seen',J:'seen'},links:{Lea:'done',Karim:'done','Inès':'done',Tom:'done',Omar:'done'}},
+      {t:'18:10',k:'alert',text:'Nadia finds Yvonne\'s radiators cold. She ticks "heating not working".',focus:'Y',set:{Y:'need'},links:{Nadia:'active'}},
+      {t:'18:15',k:'info',text:'The coordinator alerts the landlord\'s emergency line. Hugo brings blankets and a hot meal.',links:{Hugo:'done'},place:'ccas'},
+      {t:'21:00',k:'ok',text:'Heating repaired. Nadia confirms. Yvonne\'s daughter in Lille is told.',set:{Y:'seen'},links:{Nadia:'done'}}
+    ]},
+  silent:{label:'Silent morning',banner:'Daily "I\'m fine" signal missing',level:'alert',
+    intro:'Jean chose a daily landline call: "Press 1 if you are fine." Today nobody picks up.',
+    init:{M:'seen',H:'seen',A:'seen',R:'seen',Y:'seen'},focus:'J',
+    steps:[
+      {t:'09:00',k:'wait',text:'The automated call to Jean goes unanswered twice.',set:{J:'pending'}},
+      {t:'09:15',k:'info',text:'Omar, two minutes away, is asked to knock.',links:{Omar:'active'}},
+      {t:'09:30',k:'ok',text:'Jean opens the door. His phone was unplugged. Omar plugs it back in and ticks "all fine".',set:{J:'seen'},links:{Omar:'done'}},
+      {t:'09:31',k:'info',text:'Jean has no family. The coordinator sees the green status and closes the case.',place:'ccas'}
+    ]},
+  lift:{label:'Lift out of order',banner:'Lift broken at 22 rue du Marché',level:'alert',
+    intro:'Yvonne lives on the 6th floor. Without the lift she cannot leave her flat.',
+    init:{},focus:'Y',
+    steps:[
+      {t:'Mon',k:'alert',text:'A resident reports the broken lift. The report is time-stamped and sent to the landlord.',set:{Y:'need'}},
+      {t:'Mon',k:'info',text:'Toc Toc lists who in the building cannot use stairs: Yvonne, 6th floor.',links:{Nadia:'active',Hugo:'active'}},
+      {t:'Tue',k:'ok',text:'Nadia does the shopping. Hugo collects the prescription from the pharmacy.',links:{Nadia:'done',Hugo:'done'},place:'pharm'},
+      {t:'Wed',k:'info',text:'Still broken. The landlord sees two days of outage on record. Nadia takes the rubbish down.'},
+      {t:'Thu',k:'ok',text:'Lift repaired. The case closes with a three-day outage logged.',set:{Y:'seen'}}
+    ]},
+  absent:{label:'Missed at the parish',banner:'"Not seen today" from Paroisse St-Martin',level:'alert',
+    intro:'Places that know their regulars can raise a flag. Rosa never misses Sunday lunch.',
+    init:{},focus:'R',
+    steps:[
+      {t:'13:00',k:'wait',text:'A parish volunteer taps "Rosa not seen today".',set:{R:'pending'},place:'parish'},
+      {t:'13:05',k:'info',text:'Tom, three minutes away, is asked to knock.',links:{Tom:'active'}},
+      {t:'13:25',k:'ok',text:'Rosa is in bed with flu. Tom ticks "needs something": medicine.',set:{R:'need'},links:{Tom:'done'}},
+      {t:'14:00',k:'ok',text:'Ana collects the medicine from the pharmacy. Rosa\'s nephew in Porto is told, in Portuguese.',set:{R:'seen'},links:{Ana:'done'},place:'pharm'}
+    ]},
+  worry:{label:'Someone with no one',banner:'Worry signal from a caretaker',level:'calm',
+    intro:'André has no family and never asks for help. He would not sign up by himself.',
+    init:{A:'new'},focus:'A',
+    steps:[
+      {t:'Week 1',k:'wait',text:'M. Petit, the caretaker, raises a worry signal. It reaches only the city coordinator.',place:'ccas'},
+      {t:'Week 1',k:'info',text:'The coordinator asks the pharmacist, whom André knows, to mention Toc Toc.',place:'pharm'},
+      {t:'Week 2',k:'info',text:'André agrees to a visit. The coordinator explains and he gives his consent. Had he refused, the note would be deleted.',set:{A:'idle'}},
+      {t:'Week 3',k:'ok',text:'M. Petit introduces Inès at the door. André gets his fridge card with two faces on it.',links:{'M. Petit':'done','Inès':'active'}},
+      {t:'Monthly',k:'ok',text:'Inès says hello once a month. When the heat alert comes, she is not a stranger.',set:{A:'seen'},links:{'Inès':'done'}}
+    ]},
+  service:{label:'Everyday help',banner:'A quiet day in the Quartier des Lilas',level:'calm',
+    intro:'No alert. Madeleine needs groceries and phones the Toc Toc line.',
+    init:{},focus:'M',
+    steps:[
+      {t:'10:00',k:'wait',text:'Madeleine asks for help with shopping.',set:{M:'need'}},
+      {t:'10:02',k:'info',text:'The request goes to Lea first, with Paul as backup.',links:{Lea:'active'}},
+      {t:'10:20',k:'ok',text:'Lea accepts: "I\'ll pass by the market at 4."',links:{Lea:'active'}},
+      {t:'16:30',k:'ok',text:'Shopping delivered. Lea and Madeleine both confirm. Madeleine pays the shop receipt herself; neighbours never handle her money.',set:{M:'seen'},links:{Lea:'done'}}
+    ]}
+};
+
+let current=null,stepIndex=0,status={};
+const trigBox=$('#triggers');
+Object.entries(scenarios).forEach(([id,s])=>{
+  const b=document.createElement('button');b.className='trigger';b.dataset.sc=id;b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]}</svg>${s.label}`;
+  b.addEventListener('click',()=>load(id));trigBox.appendChild(b);
+});
+
+function paint(){
+  let seen=0,pend=0,esc=0;
+  for(const id in residents){
+    const st=status[id]||'idle';resEls[id].setAttribute('data-status',st);
+    if(st==='seen')seen++;else if(st==='pending'||st==='asked'||st==='need')pend++;else if(st==='escalated'||st==='sos')esc++;
+  }
+  $('#c-seen').textContent=seen;$('#c-pending').textContent=pend;$('#c-esc').textContent=esc;
+  const words={idle:'—',pending:'Visit requested',asked:'Second neighbour asked',seen:'Seen, all fine',need:'Needs something',escalated:'No answer · coordinator',sos:'112 called',new:'Not enrolled yet'};
+  $('#dash').innerHTML=Object.entries(residents).map(([id,r])=>`<tr><td>${r.name.split(' ')[0]} ${r.name.split(' ')[1][0]}.</td><td>${r.circle[0]}</td><td><i class="dot ${status[id]==='seen'?'seen':(status[id]==='escalated'||status[id]==='sos')?'esc':(!status[id]||status[id]==='idle'||status[id]==='new')?'idle':'pending'}"></i> ${words[status[id]||'idle']}</span></td></tr>`).join('');
+}
+function resetMarks(){
+  for(const n in linkEls){linkEls[n].removeAttribute('data-state');neiEls[n].removeAttribute('data-on')}
+  for(const p in placeEls)placeEls[p].classList.remove('hot');
+}
+function load(id){
+  current=scenarios[id];stepIndex=0;status={...current.init};resetMarks();
+  document.querySelectorAll('.trigger').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===id)));
+  $('#banner').dataset.level=current.level;$('#banner-text').textContent=current.banner;
+  $('#sc-title').textContent=current.label;$('#sc-intro').textContent=current.intro;
+  $('#steps').innerHTML='';$('#next').disabled=false;$('#next').textContent='Next step';$('#bar').style.width='0';
+  selectPerson(current.focus);paint();
+}
+function next(){
+  if(!current){load('heat');return}
+  if(stepIndex>=current.steps.length)return;
+  const s=current.steps[stepIndex++];
+  if(s.set)Object.assign(status,s.set);
+  for(const p in placeEls)placeEls[p].classList.remove('hot');
+  if(s.place)placeEls[s.place].classList.add('hot');
+  if(s.links)for(const n in s.links){linkEls[n].setAttribute('data-state',s.links[n]);neiEls[n].setAttribute('data-on',s.links[n]==='fail'?'0':'1')}
+  if(s.focus)selectPerson(s.focus);
+  const li=document.createElement('li');li.dataset.kind=s.k;li.className='new';
+  li.innerHTML=`<time>${s.t}</time><span>${s.text}</span>`;$('#steps').appendChild(li);
+  $('#bar').style.width=(stepIndex/current.steps.length*100)+'%';
+  if(stepIndex>=current.steps.length){$('#next').disabled=true;$('#next').textContent='End of story'}
+  paint();
+}
+$('#next').addEventListener('click',next);
+$('#restart').addEventListener('click',()=>{if(current)load(Object.keys(scenarios).find(k=>scenarios[k]===current))});
+
+function selectPerson(id){
+  const r=residents[id];
+  for(const k in resEls)resEls[k].setAttribute('aria-pressed',String(k===id));
+  $('#p-name').textContent=`${r.name}, ${r.age}`;$('#p-sub').textContent=r.sub;
+  $('#p-dl').innerHTML=`<dt>Lead neighbour</dt><dd>${r.circle[0]} · ${neighbours[r.circle[0]].min} min walk</dd><dt>Second neighbour</dt><dd>${r.circle[1]} · ${neighbours[r.circle[1]].min} min walk</dd><dt>We tell</dt><dd>${r.family}</dd><dt>Reached by</dt><dd>${r.reach}</dd>`;
+}
+
+/* ---------- use-case cards ---------- */
+const cases=[
+  {sc:'heat',ini:'M',cls:'',who:'Madeleine, 82',tag:'Heat alert',text:'Lives alone on the 3rd floor and would never ask for help. Lea from the same building knocks before 11:00. Her daughter in Lyon gets one line: seen, all fine.'},
+  {sc:'heat',ini:'H',cls:'y',who:'Henri, 79',tag:'Nobody answers',text:'His first neighbour does not react, the second gets no answer at the door. The coordinator, then city staff, then 112. Nobody is left as "pending".'},
+  {sc:'worry',ini:'A',cls:'g',who:'André, 84',tag:'No family',text:'Nobody would sign him up. The caretaker raises a worry signal, a familiar pharmacist makes the first contact, and a neighbour is introduced in person.'},
+  {sc:'silent',ini:'J',cls:'',who:'Jean, 81',tag:'Silent morning',text:'He answers a daily landline call. The day he does not, a neighbour two minutes away is asked to knock.'},
+  {sc:'lift',ini:'Y',cls:'y',who:'Yvonne, 88',tag:'Lift out of order',text:'Trapped on the 6th floor for three days. Neighbours shop and fetch her prescription, and the landlord sees the outage on record.'},
+  {sc:'absent',ini:'R',cls:'g',who:'Rosa, 77',tag:'Missed at the parish',text:'She never misses Sunday lunch. The parish taps "not seen today" and a neighbour finds her in bed with flu.'}
+];
+$('#case-grid').innerHTML=cases.map(c=>`<article class="case"><div class="who"><span class="avatar ${c.cls}">${c.ini}</span><div><h3>${c.who}</h3><span class="tag">${c.tag}</span></div></div><p>${c.text}</p><button class="btn ghost sm" data-run="${c.sc}">Open on the map</button></article>`).join('');
+document.querySelectorAll('[data-run]').forEach(b=>b.addEventListener('click',()=>{load(b.dataset.run);next();document.querySelector('#demo').scrollIntoView()}));
+
+/* ---------- services ---------- */
+const services=[
+  {id:'groceries',name:'Groceries & errands',sub:'Shopping, pharmacy pick-up',icon:'<path d="M5 10h18l-2 12H7zM10 10a4 4 0 0 1 8 0"/>',text:'Madeleine phones the Toc Toc line or tells Lea in the stairwell. No app on her side.',steps:['The request goes to Lea first, with Paul as backup.','Lea accepts and names a time.','Both confirm when it is done. Neighbours never handle money.']},
+  {id:'company',name:'Company & walks',sub:'A coffee, a walk to the park',icon:'<path d="M6 11h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5zM19 13h2a2.5 2.5 0 0 1 0 5h-2M10 4v3M14 4v3"/>',text:'A regular half hour with the same face. This is what makes the neighbour familiar before an alert.',steps:['Madeleine and Lea agree on Thursday afternoons.','A reminder goes to Lea the day before.','If Lea is away, Paul is offered the slot.']},
+  {id:'ride',name:'Getting to appointments',sub:'Doctor, hairdresser, market',icon:'<path d="M4 18v-4l3-6h14l3 6v4zM4 18v3M24 18v3"/><circle cx="9" cy="16" r="1.5"/><circle cx="19" cy="16" r="1.5"/>',text:'On foot or by bus together. For longer trips the request is passed to the town\'s transport service.',steps:['The request names date, time and place.','A neighbour with a free slot accepts.','The coordinator steps in if nobody can.']},
+  {id:'fix',name:'Small fixes',sub:'A light bulb, a stuck shutter',icon:'<path d="M18 5a5 5 0 0 0-6 6.5L5 18.5 9.5 23l7-7A5 5 0 0 0 23 10l-3 3-3-1-1-3z"/>',text:'Ten-minute jobs only. Anything bigger goes to the landlord or a tradesperson.',steps:['Madeleine describes the problem by phone.','Paul, who is handy, is asked first.','Jobs needing tools or risk are declined and referred.']},
+  {id:'paper',name:'Letters & forms',sub:'Reading mail, phone calls',icon:'<rect x="4" y="7" width="20" height="14" rx="2"/><path d="m4 9 10 7 10-7"/>',text:'Help to read a letter or make a call. No access to accounts or passwords.',steps:['A neighbour reads the letter with her.','Official steps are passed to the town\'s digital helpers.','Nothing is signed on her behalf.']},
+  {id:'check',name:'Planned check-ins',sub:'After hospital, during illness',icon:'<path d="M7 4h14v20H7zM14 20h.01"/><path d="m11 11 2.5 2.5L18 9"/>',text:'A short visit every day for a week after she comes home from hospital.',steps:['The hospital discharge desk sets the period.','Lea and Paul share the days.','A missed visit escalates exactly like an alert.']}
+];
+const sg=$('#service-grid');
+sg.innerHTML=services.map((s,i)=>`<button class="service" data-sv="${s.id}" aria-pressed="${i===0}"><svg viewBox="0 0 28 28" aria-hidden="true">${s.icon}</svg><span><strong>${s.name}</strong><small>${s.sub}</small></span></button>`).join('');
+function showService(id){
+  const s=services.find(x=>x.id===id);
+  sg.querySelectorAll('.service').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sv===id)));
+  $('#rq-title').textContent=s.name;$('#rq-text').textContent=s.text;
+  $('#rq-steps').innerHTML=s.steps.map(x=>`<li>${x}</li>`).join('');
+}
+sg.querySelectorAll('.service').forEach(b=>b.addEventListener('click',()=>showService(b.dataset.sv)));
+showService('groceries');
+$('#rq-show').addEventListener('click',()=>{load('service');next();next();document.querySelector('#demo').scrollIntoView()});
+
+/* ---------- sign-up + fridge card ---------- */
+function card(){
+  $('#k-name').textContent=$('#f-first').value.trim()||'…';
+  $('#k-meta').textContent=`We reach you by ${$('#f-channel').value.toLowerCase()} · we tell ${$('#f-contact').value}`;
+}
+['f-first','f-channel','f-contact'].forEach(i=>$('#'+i).addEventListener('input',card));
+
+/* ---------- doorstep checklist ---------- */
+const qs=[['drink','Drinking enough?'],['cool','Flat cool enough?'],['clear','Clear and oriented?'],['need','Needs anything?']];
+const answers={};
+$('#checklist').innerHTML=qs.map(q=>`<div class="q"><span>${q[1]}</span><div><button data-q="${q[0]}" data-a="yes" aria-pressed="false">Yes</button><button data-q="${q[0]}" data-a="no" class="bad" aria-pressed="false">No</button></div></div>`).join('');
+function verdict(){
+  if(Object.keys(answers).length<4)return;
+  const out=$('#check-result');
+  if(answers.clear==='no'||answers.drink==='no'){out.innerHTML='<b>Worrying.</b> The coordinator is told now and phones within minutes. You are asked to stay with her.';return}
+  const bits=[];
+  if(answers.cool==='no')bits.push('a fan and a cool-room address are added as a task');
+  if(answers.need==='yes')bits.push('a follow-up task is offered to her second neighbour');
+  out.innerHTML=`<b>Seen, all fine.</b> Her daughter is told${bits.length?'; '+bits.join(', and '):''}.`;
+}
+document.querySelectorAll('#checklist button').forEach(b=>b.addEventListener('click',()=>{
+  answers[b.dataset.q]=b.dataset.a;
+  document.querySelectorAll(`#checklist [data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  verdict();
+}));
+$('#no-answer').addEventListener('click',()=>{$('#check-result').innerHTML='<b>No answer.</b> Her second neighbour and the coordinator are alerted. The coordinator phones her and her daughter. If there is still no contact, city staff come to the door.'});
+
+$('#text-size').addEventListener('click',e=>{const on=document.body.classList.toggle('large');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Normal text':'Larger text'});
+
+selectPerson('M');paint();
+</script>
+</body>
+</html>

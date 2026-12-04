@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toc Toc — pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Deck (eight slides, one idea each) · tone: austere-soft · anchor hue: green 165 · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+:root{--paper:oklch(98.6% .006 115);--card:oklch(100% 0 0);--ink:oklch(30% .045 165);--green:oklch(37% .062 165);--green-soft:oklch(93% .035 150);--muted:oklch(50% .025 160);--line:oklch(90% .014 150);--lilac:oklch(93% .03 300);--lilac-deep:oklch(56% .13 300);--yellow:oklch(93% .08 100);--ok:oklch(62% .13 150);--ground:oklch(95.5% .012 95);--building:oklch(91.2% .014 95);--black:oklch(16% .02 165);
+--font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--black)}
+body{display:grid;place-items:center;font-family:var(--font);color:var(--ink);overflow:hidden}
+.deck{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;container-type:inline-size;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:6cqw 7cqw;display:grid;align-content:center;gap:2.6cqw;opacity:0;visibility:hidden;transition:opacity .35s var(--ease)}
+.slide.on{opacity:1;visibility:visible}
+.dark{background:var(--green);color:var(--paper)}
+h1,h2,p{margin:0}
+h1{font-size:8cqw;font-weight:800;letter-spacing:-.04em;line-height:.98}
+h2{font-size:5cqw;font-weight:800;letter-spacing:-.035em;line-height:1}
+.hi{color:var(--lilac-deep)}.dark .hi{color:var(--yellow)}
+.lede{font-size:2.3cqw;color:var(--muted);max-width:30ch;line-height:1.3}
+.dark .lede{color:var(--paper);opacity:.82}
+.src{position:absolute;left:7cqw;bottom:2.6cqw;font-size:1.05cqw;color:var(--muted)}
+.dark .src{color:var(--paper);opacity:.6}
+.no{position:absolute;right:3cqw;bottom:2.6cqw;font-size:1.05cqw;color:var(--muted);font-weight:700}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;column-gap:5cqw}
+.two>div{display:grid;gap:2.2cqw}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5cqw}
+.num b{display:block;font-size:11cqw;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.num span{display:block;font-size:2.1cqw;margin-top:1.4cqw;max-width:18ch;line-height:1.25;opacity:.85}
+/* cost bars */
+.bars{display:grid;gap:1.1cqw}
+.barrow{display:grid;grid-template-columns:19cqw minmax(0,1fr);align-items:center;gap:2cqw;font-size:1.9cqw}
+.barrow i{font-style:normal;display:block;height:4.4cqw;border-radius:1cqw;background:var(--ink);position:relative;min-width:.8cqw}
+.barrow i b{position:absolute;left:calc(100% + 1.2cqw);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:2.6cqw;font-weight:800;letter-spacing:-.03em}
+.barrow.us i{background:var(--lilac-deep)}.barrow.us b{color:var(--lilac-deep)}
+.barrow.in i b{left:auto;right:1.4cqw;color:var(--paper)}
+/* phone */
+.phone{justify-self:center;width:21cqw;aspect-ratio:9/18.5;border:.6cqw solid var(--ink);border-radius:3cqw;background:var(--paper);position:relative;overflow:hidden;color:var(--ink)}
+.phone::before{content:"";position:absolute;top:.7cqw;left:50%;width:4.8cqw;height:1cqw;margin-left:-2.4cqw;border-radius:1cqw;background:var(--ink);z-index:3}
+.ph-h{font-weight:800;font-size:1.3cqw;letter-spacing:-.02em;padding:2.6cqw 1.1cqw .7cqw}
+.ph-map{display:block;width:100%;height:auto;background:var(--ground)}
+.mr{fill:none;stroke:var(--card);stroke-linecap:round}.mb{fill:var(--building)}.mg{fill:var(--green-soft)}
+.mp path{fill:var(--ink);stroke:var(--card);stroke-width:1.6}
+.mp text{font:800 8px var(--font);fill:var(--card);text-anchor:middle;dominant-baseline:central}
+.mp.sel path{fill:var(--lilac-deep)}.mp.ok path{fill:var(--ok)}
+.me{fill:var(--lilac-deep);stroke:var(--card);stroke-width:2.5}
+.route{fill:none;stroke:var(--lilac-deep);stroke-width:2.6;stroke-linecap:round}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:1.8cqw 1.8cqw 0 0;padding:1.2cqw 1.1cqw 1.4cqw;box-shadow:0 -.8cqw 1.8cqw oklch(30% .045 165 / .12)}
+.sheet b{display:block;font-size:1.4cqw;letter-spacing:-.02em;line-height:1.1}
+.sheet span{display:block;font-size:.9cqw;color:var(--muted);margin:.3cqw 0 .9cqw}
+.btn{display:block;text-align:center;background:var(--green);color:var(--paper);font-weight:800;font-size:1.05cqw;border-radius:99cqw;padding:.8cqw}
+.btn.ok{background:var(--ok)}.btn.ghost{background:var(--card);color:var(--ink);border:.18cqw solid var(--line)}
+.tiles{display:grid;gap:.55cqw;padding:0 1.1cqw}
+.tile{display:flex;align-items:center;gap:.8cqw;border:.18cqw solid var(--line);border-radius:1cqw;padding:.65cqw;font-weight:800;font-size:1.02cqw;background:var(--card)}
+.tile i{width:2.1cqw;height:2.1cqw;border-radius:.6cqw;background:var(--green-soft);flex:none}
+.tile:nth-child(2) i{background:var(--lilac)}.tile:nth-child(3) i{background:var(--yellow)}
+.tile.sel,.chip.sel{border-color:var(--green);background:var(--green-soft)}
+.ph-l{font-weight:800;font-size:1cqw;padding:1cqw 1.1cqw .2cqw}
+.chips{display:flex;gap:.4cqw;padding:.5cqw 1.1cqw 1cqw}
+.chip{flex:1;text-align:center;border:.18cqw solid var(--line);border-radius:99cqw;padding:.45cqw 0;font-weight:700;font-size:.9cqw;background:var(--card)}
+.ph-pad{padding:0 1.1cqw;display:grid;gap:.55cqw}
+.check{width:6.4cqw;height:6.4cqw;border-radius:50%;background:var(--ok);margin:1.4cqw auto .4cqw;display:grid;place-items:center}
+.check::after{content:"";width:2.6cqw;height:1.3cqw;border-left:.6cqw solid var(--card);border-bottom:.6cqw solid var(--card);transform:rotate(-45deg) translate(.15cqw,-.2cqw)}
+.earn{margin:1cqw 1.1cqw 0;background:var(--yellow);border-radius:1cqw;padding:.8cqw;font-size:.95cqw}
+.earn b{display:block;font-size:1.7cqw;letter-spacing:-.03em}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3cqw;align-items:start;justify-items:center}
+.three figure{margin:0;display:grid;gap:1.4cqw;justify-items:center;text-align:center}
+.three figcaption{font-size:1.9cqw;font-weight:800;letter-spacing:-.02em;line-height:1.15;max-width:15ch}
+.three figcaption small{display:block;font-weight:400;font-size:1.35cqw;color:var(--muted);letter-spacing:0;margin-top:.5cqw}
+.three .phone{width:17.5cqw}
+.slide.split{padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-content:stretch}
+.half{padding:3cqw 6cqw;display:grid;align-content:center;gap:1.4cqw}
+.half.y{background:var(--yellow)}.half.l{background:var(--lilac)}
+.half svg{width:25cqw;height:auto;display:block;margin-bottom:1cqw}
+.half p{font-size:2.1cqw;line-height:1.25;max-width:22ch}
+.half .gets{background:var(--ink);color:var(--paper);border-radius:1.6cqw;padding:1.2cqw 1.6cqw;font-weight:800;font-size:1.9cqw;letter-spacing:-.02em;justify-self:start;max-width:24ch;margin-top:.8cqw}
+.p-chair,.p-green{fill:var(--green)}.p-ink{fill:var(--ink)}.p-grey{fill:var(--line)}.p-skin{fill:oklch(84% .05 60)}.p-skin2{fill:oklch(68% .07 55)}.p-lilac{fill:var(--lilac-deep)}.p-white{fill:var(--card)}
+.p-cup{fill:none;stroke:var(--card);stroke-width:5}.p-arm{fill:none;stroke:var(--green);stroke-width:24;stroke-linecap:round}.p-tick{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.slide.video{background:var(--black);color:var(--paper);padding:0}
+.teaser{place-items:center}
+.teaser video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--black)}
+.playhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;border:0;background:var(--yellow);color:var(--ink);font:800 2.4cqw var(--font);letter-spacing:-.02em;padding:1.4cqw 3cqw;border-radius:99cqw;cursor:pointer;white-space:nowrap}
+.playhint:focus-visible{outline:.3cqw solid var(--paper);outline-offset:.4cqw}
+.teaser.playing .playhint{display:none}
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2cqw;padding:4cqw 4cqw 3cqw!important;align-content:center;background:var(--green)!important}
+.pair figure{margin:0;display:grid;gap:1.4cqw}
+.pair video{width:100%;aspect-ratio:16/9;border-radius:1.6cqw;background:var(--black);display:block}
+.pair video.missing{outline:.25cqw dashed var(--yellow);outline-offset:-.25cqw}
+.pair figcaption{font-size:2.3cqw;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pair figcaption small{display:block;font-weight:400;font-size:1.5cqw;opacity:.8;letter-spacing:0;margin-top:.5cqw}
+.solo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--black)}
+.solo video.missing{outline:.25cqw dashed var(--yellow);outline-offset:-.25cqw}
+.solo .cap{position:absolute;left:3cqw;top:3cqw;margin:0;z-index:3;background:var(--green);color:var(--paper);padding:1.2cqw 1.8cqw;border-radius:1.2cqw;font-size:2.3cqw;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.solo .cap small{display:block;font-weight:400;font-size:1.5cqw;opacity:.85;letter-spacing:0;margin-top:.5cqw}
+.qr{position:absolute;right:3cqw;top:2.6cqw;width:9cqw;background:#fff;border-radius:.8cqw;padding:.4cqw;line-height:0;z-index:3}
+.qr svg{width:100%;height:auto;display:block}
+.slide:last-of-type>.qr{display:none}
+.slide.video .qr{display:none}
+.qrbig{display:flex;align-items:center;gap:3cqw;margin-top:1cqw}
+.qrbig .q{width:26cqw;background:#fff;border-radius:1.6cqw;padding:1cqw;line-height:0;flex:none}
+.qrbig .q svg{width:100%;height:auto;display:block}
+.qrbig p{font-size:3cqw;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.col{border-top:.4cqw solid var(--ink);padding-top:1.6cqw}
+.col b{display:block;font-size:4.4cqw;font-weight:800;letter-spacing:-.04em;line-height:1}
+.col span{display:block;font-size:1.9cqw;margin-top:1.2cqw;line-height:1.3;color:var(--muted)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);align-items:center;gap:2.4cqw}
+.box{border-radius:2cqw;padding:2.2cqw;background:var(--card);border:.22cqw solid var(--line)}
+.box.k{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.box small{display:block;font-size:1.5cqw;opacity:.75}
+.box b{display:block;font-size:4.6cqw;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.arrow{font-size:4cqw;font-weight:800;color:var(--muted)}
+.split{display:grid;gap:1.2cqw}
+.split .box b{font-size:3.4cqw}
+.notes{position:fixed;left:0;right:0;bottom:0;background:var(--black);color:var(--paper);font-size:17px;line-height:1.45;padding:14px 22px;max-height:38vh;overflow:auto;display:none;z-index:30}
+body.n .notes{display:block}
+.help{position:fixed;right:12px;top:10px;font:700 12px var(--font);color:var(--paper);opacity:.55;z-index:31}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;background:none;overflow:visible;display:block}
+  .deck{width:1280px;height:auto;aspect-ratio:auto;overflow:visible;container-type:normal;font-size:12.8px}
+  .slide{position:relative;inset:auto;opacity:1;visibility:visible;width:1280px;height:720px;page-break-after:always;break-after:page;container-type:inline-size}
+  .notes,.help,.slide.video{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+
+  <section class="slide dark" data-notes="Hello, we are team 02, from FAU Erlangen: Iris, Zoe, Luis, Flamur, Peshraw and Pablo. This is Toc Toc: one hour a week, one neighbour. In four minutes we show you why it is needed, what it costs to do nothing, and how neighbours can do good and earn something at the same time.">
+    <h1>toc toc</h1>
+    <h2>One hour a week. <span class="hi">One neighbour.</span></h2>
+    <p class="lede">Iris · Zoe · Luis · Flamur · Peshraw · Pablo<br>Team 02 · FAU Erlangen</p>
+    <span class="no">1</span>
+  </section>
+
+  <section class="slide dark" data-notes="In France, almost half of all people over eighty live alone. And 750,000 older people have no contact with anyone at all: no family, no friends, no neighbours. That number has grown by 42 percent in four years.">
+    <div class="nums">
+      <div class="num"><b>48 %</b><span>of people over 80 in France live alone.</span></div>
+      <div class="num"><b class="hi">750,000</b><span>older people have no contact with anyone.</span></div>
+    </div>
+    <span class="src">INSEE, census 2023 · Petits Frères des Pauvres, barometer 2025 (people aged 60+)</span>
+    <span class="no">2</span>
+  </section>
+
+  <section class="slide split" data-notes="Two people. Madeleine is 82 and lives alone. She would never ask anyone for help, and some weeks she speaks to nobody. Her daughter Claire lives 450 kilometres away. She works full time, she calls, and she worries. She would like to do more, but she cannot be there. Toc Toc is for both of them: Madeleine gets one familiar neighbour, every Tuesday. Claire gets a short message after each visit: seen today, all fine.">
+    <div class="half y">
+      <svg viewBox="0 0 300 250" aria-hidden="true">
+        <rect class="p-chair" x="68" y="72" width="164" height="170" rx="34"/>
+        <rect class="p-ink" x="52" y="150" width="40" height="92" rx="18"/><rect class="p-ink" x="208" y="150" width="40" height="92" rx="18"/>
+        <circle class="p-grey" cx="150" cy="44" r="38"/><circle class="p-grey" cx="176" cy="14" r="16"/>
+        <circle class="p-skin" cx="150" cy="54" r="31"/>
+        <rect class="p-lilac" x="104" y="92" width="92" height="112" rx="30"/>
+        <rect class="p-ink" x="104" y="182" width="112" height="34" rx="17"/><rect class="p-ink" x="142" y="182" width="32" height="60" rx="14"/><rect class="p-ink" x="184" y="182" width="32" height="60" rx="14"/>
+        <rect class="p-white" x="118" y="144" width="34" height="26" rx="6"/><path class="p-cup" d="M152 150h8a6 6 0 0 1 0 12h-8"/>
+      </svg>
+      <h2>Madeleine, 82</h2>
+      <p>Lives alone. Would never ask for help.</p>
+      <p class="gets">One familiar neighbour, every Tuesday.</p>
+    </div>
+    <div class="half l">
+      <svg viewBox="0 0 300 250" aria-hidden="true">
+        <rect class="p-ink" x="116" y="42" width="68" height="70" rx="24"/><circle class="p-ink" cx="150" cy="44" r="36"/>
+        <circle class="p-skin2" cx="150" cy="54" r="29"/>
+        <rect class="p-green" x="110" y="92" width="80" height="116" rx="30"/>
+        <rect class="p-ink" x="120" y="192" width="28" height="56" rx="12"/><rect class="p-ink" x="152" y="192" width="28" height="56" rx="12"/>
+        <path class="p-arm" d="M178 128 214 104"/>
+        <rect class="p-ink" x="204" y="62" width="30" height="50" rx="7"/><rect class="p-white" x="208" y="68" width="22" height="34" rx="3"/><path class="p-tick" d="M213 85l5 5 8-10"/>
+        <circle class="p-skin2" cx="214" cy="106" r="11"/>
+      </svg>
+      <h2>Claire, 51</h2>
+      <p>Her daughter, 450 km away. Wants to care, cannot be there.</p>
+      <p class="gets">A message after each visit: seen today, all fine.</p>
+    </div>
+    <span class="no">3</span>
+  </section>
+
+  <section class="slide" data-notes="Being alone is also expensive. A place in a care home costs on average 2,164 euros a month in France. One hour of home help a day comes to about 740 euros. The public care allowance pays 431 euros per person. All of this is built for people who need care. For someone who is simply alone, there is nothing in between. We propose a weekly hour with a neighbour, for 20 euros an hour. That is 80 euros a month.">
+    <h2>What doing nothing costs, <span class="hi">per month.</span></h2>
+    <div class="bars">
+      <div class="barrow in"><span>Care home</span><i style="width:100%"><b>2,164 €</b></i></div>
+      <div class="barrow"><span>Home help, 1 hour a day</span><i style="width:34%"><b>about 740 €</b></i></div>
+      <div class="barrow"><span>Public care allowance, per person</span><i style="width:19.9%"><b>431 €</b></i></div>
+      <div class="barrow us"><span>Toc Toc, 1 hour a week</span><i style="width:3.7%"><b>80 €</b></i></div>
+    </div>
+    <span class="src">Care home: CNSA, average price 2024 · Home help: minimum rate 24.58 €/h (2025) × 30 hours · Allowance (APA): DREES, average spending per beneficiary 2023 · Toc Toc: 20 € × 4 visits</span>
+    <span class="no">4</span>
+  </section>
+
+  <section class="slide two" data-notes="So this is Toc Toc. Lea, 24, opens the app and sees Madeleine, three minutes away, Tuesdays. She takes the slot. From now on it is the same day, the same person, every week. Four kinds of help: company and walks, shopping together, help with the phone, help around the house. Always with the person, never just for them.">
+    <div>
+      <h2>Pick a day. <span class="hi">Pick a neighbour.</span></h2>
+      <p class="lede">Company and walks · Shopping together · Technology help · Household help</p>
+    </div>
+    <div class="phone">
+      <div class="ph-h">Pick your weekly slot</div>
+      <svg class="ph-map" viewBox="0 0 180 300">
+        <rect class="mg" x="110" y="14" width="60" height="50" rx="6"/>
+        <rect class="mb" x="10" y="14" width="42" height="40" rx="4"/><rect class="mb" x="62" y="14" width="38" height="40" rx="4"/><rect class="mb" x="10" y="80" width="62" height="54" rx="4"/><rect class="mb" x="96" y="88" width="74" height="46" rx="4"/><rect class="mb" x="10" y="160" width="50" height="60" rx="4"/><rect class="mb" x="84" y="160" width="86" height="34" rx="4"/><rect class="mb" x="84" y="206" width="86" height="40" rx="4"/>
+        <path class="mr" stroke-width="9" d="M-5 70H185M78 -5V305"/><path class="mr" stroke-width="5" d="M-5 148H185M-5 256H185"/>
+        <path class="route" d="M78 70L132 124"/><circle class="me" cx="78" cy="70" r="5"/>
+        <g class="mp"><path d="M34,56C29,48 21,43 21,34A13,13 0 1 1 47,34C47,43 39,48 34,56Z"/><text x="34" y="35">Mon</text></g>
+        <g class="mp sel"><path d="M132,124C127,116 119,111 119,102A13,13 0 1 1 145,102C145,111 137,116 132,124Z"/><text x="132" y="103">Tue</text></g>
+        <g class="mp"><path d="M40,210C35,202 27,197 27,188A13,13 0 1 1 53,188C53,197 45,202 40,210Z"/><text x="40" y="189">Sat</text></g>
+        <g class="mp"><path d="M130,236C125,228 117,223 117,214A13,13 0 1 1 143,214C143,223 135,228 130,236Z"/><text x="130" y="215">Fri</text></g>
+      </svg>
+      <div class="sheet"><b>A walk with Madeleine, 82</b><span>Tuesdays, 5 pm · 3 minutes from you</span><div class="btn">Take this slot</div></div>
+    </div>
+    <span class="no">5</span>
+  </section>
+
+  <section class="slide video solo" data-notes="This is the real app. First the family side: Claire asks for weekly help for her mother. She picks what kind of help and which day, and she is done. Madeleine needs no smartphone.">
+    <video src="media/demo-ask.mp4" muted loop playsinline preload="auto"></video>
+    <p class="cap">The family asks<small>What kind of help, which day, done</small></p>
+    <span class="no">6</span>
+  </section>
+  <section class="slide video solo" data-notes="Now the neighbour side: Lea opens the map, picks Madeleine's slot and signs up with two fields. After every visit she taps once: we met, all fine. Or: I am a bit worried, and then we phone Claire the same day. That tap is the safety net.">
+    <video src="media/demo-visit.mp4" muted loop playsinline preload="auto"></video>
+    <p class="cap">A neighbour takes the slot<small>Same day, same person, every week</small></p>
+    <span class="no">7</span>
+  </section>
+
+  <section class="slide" data-notes="Why would a neighbour do this every week? Three reasons. You do something that matters to one person you actually know. You earn 15 euros for the hour, so this works for students and for people between jobs. And you finally know someone in your own street. For Madeleine it means a familiar face, without ever having to ask.">
+    <h2>Do good. Earn something. <span class="hi">Know your street.</span></h2>
+    <div class="cols">
+      <div class="col"><b>1 hour</b><span>a week with one person you know. Not a task list, a relationship.</span></div>
+      <div class="col"><b class="hi">15 €</b><span>an hour, paid monthly.</span></div>
+      <div class="col"><b>3 min</b><span>from your door. Neighbours who actually meet.</span></div>
+    </div>
+    <span class="no">8</span>
+  </section>
+
+  <section class="slide" data-notes="What does it cost? The family pays 20 euros an hour. 15 go to the neighbour, 5 run Toc Toc. That is 80 euros a month. With a medium number of users, the 5 euros cover everything: the platform, the checks, and the person who phones the family. Whether it also pays off for a health insurer is what our pilot will measure. Alarm buttons only react afterwards. We come before.">
+    <h2 style="padding-right:10cqw">20 € an hour. <span class="hi">15 go to the neighbour.</span></h2>
+    <div class="flow">
+      <div class="box k"><small>The family pays, per hour</small><b>20 €</b></div>
+      <div class="arrow">→</div>
+      <div class="split">
+        <div class="box"><small>to the neighbour</small><b>15 €</b></div>
+        <div class="box"><small>runs Toc Toc</small><b>5 €</b></div>
+      </div>
+    </div>
+    <p class="lede" style="max-width:none">80 € a month. One visit a week.</p>
+    <span class="src">Year of Toc Toc: 960 € · health insurers: to be tested in the pilot</span>
+    <span class="no">9</span>
+  </section>
+
+  <section class="slide dark" data-notes="Toc Toc. Be someone's Tuesday. Thank you.">
+    <h1>Be someone's <span class="hi">Tuesday.</span></h1>
+    <div class="qrbig" id="qrbig" hidden><div class="q"></div><p>Try it now:<br><span id="qrurl"></span></p></div>
+    <span class="no">10</span>
+  </section>
+</div>
+<template id="qr-tpl" data-url="https://peshraw.tech/toctoc/"><svg viewBox="0 0 31 31" class="segno"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#1e3a30" d="M1 1.5h7m1 0h2m1 0h1m1 0h2m3 0h3m1 0h7m-29 1h1m5 0h1m2 0h2m1 0h1m7 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h3m3 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m6 0h1m1 0h2m1 0h1m-20 1h1m1 0h1m1 0h4m2 0h3m2 0h3m2 0h3m1 0h2m1 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h1m3 0h3m5 0h1m-27 1h2m2 0h1m1 0h5m2 0h1m2 0h2m2 0h1m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h1m4 0h2m4 0h3m2 0h2m-28 1h1m2 0h1m1 0h2m2 0h3m1 0h1m3 0h1m1 0h2m1 0h2m-22 1h4m1 0h2m4 0h1m1 0h7m1 0h1m1 0h1m1 0h1m-28 1h1m3 0h1m1 0h3m5 0h1m2 0h2m2 0h1m5 0h2m-25 1h1m5 0h2m1 0h2m1 0h2m1 0h1m2 0h2m3 0h1m-28 1h3m2 0h5m3 0h2m3 0h4m1 0h1m3 0h1m-27 1h2m1 0h1m5 0h1m4 0h2m4 0h3m1 0h4m-29 1h1m2 0h2m1 0h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m1 0h2m-26 1h2m3 0h1m1 0h1m1 0h1m4 0h1m2 0h1m3 0h2m1 0h2m-29 1h1m2 0h1m2 0h3m1 0h3m1 0h3m3 0h5m1 0h2m-20 1h1m1 0h3m7 0h1m3 0h1m3 0h1m-29 1h7m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h4m-28 1h1m5 0h1m1 0h3m2 0h2m1 0h2m2 0h1m3 0h1m1 0h3m-29 1h1m1 0h3m1 0h1m3 0h4m6 0h6m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h4m3 0h1m3 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-28 1h7m4 0h1m4 0h2m2 0h3m1 0h2m1 0h1"/></svg></template>
+<div class="notes" id="notes"></div>
+<div class="help">← → · N notes · P print to PDF</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const tpl=document.querySelector('#qr-tpl');
+if(tpl&&tpl.dataset.url){slides.forEach(sl=>{const d=document.createElement('div');d.className='qr';d.innerHTML=tpl.innerHTML;sl.appendChild(d)});const big=document.querySelector('#qrbig');big.hidden=false;big.querySelector('.q').innerHTML=tpl.innerHTML;document.querySelector('#qrurl').textContent=tpl.dataset.url.replace(/^https?:\/\//,'')}
+document.querySelectorAll('video').forEach(v=>v.addEventListener('error',()=>v.classList.add('missing')));
+function media(){document.querySelectorAll('video').forEach(v=>{const on=v.closest('.slide')===slides[i];if(on&&!v.hasAttribute('data-sound')){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else if(!on)v.pause()})}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));document.querySelector('#notes').textContent=slides[i].dataset.notes||'';media();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);if(e.key==='n'||e.key==='N')document.body.classList.toggle('n');if(e.key==='p'||e.key==='P')print();if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+document.querySelector('#deck').addEventListener('click',e=>{show(i+(e.clientX<innerWidth/3?-1:1))});
+let st=0;try{st=(parseInt(location.hash.slice(1))||1)-1}catch(e){}show(st);window.__show=show;
+</script>
+</body>
+</html>
