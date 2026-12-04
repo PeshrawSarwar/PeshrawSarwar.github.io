@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toc Toc — the community-based health and well-being network</title>
+<meta name="description" content="Toc Toc is a community-based health and well-being network: one subscription, one neighbour you know, for check-ins and everyday help.">
+<meta name="theme-color" content="#224c3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Split Studio (two-sided illustration) · tone: soft · anchor hue: green 165
+ * theme: preserved from the team's "nearby" draft · pre-emit critique: P4 H5 E4 S4 R5 V4
+ */
+:root{
+  --color-paper:oklch(98.6% .006 115);
+  --color-card:oklch(100% 0 0);
+  --color-ink:oklch(30% .045 165);
+  --color-green:oklch(37% .062 165);
+  --color-green-soft:oklch(93% .035 150);
+  --color-muted:oklch(50% .025 160);
+  --color-line:oklch(90% .014 150);
+  --color-lilac:oklch(93% .03 300);
+  --color-lilac-deep:oklch(56% .13 300);
+  --color-yellow:oklch(93% .08 100);
+  --color-ok:oklch(62% .13 150);
+  --color-wait:oklch(80% .14 82);
+  --color-alert:oklch(62% .19 32);
+  --color-skin:oklch(84% .05 60);
+  --color-skin-2:oklch(68% .07 55);
+  --font-display:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Arial,sans-serif;
+  --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Arial,sans-serif;
+  --space-sm:8px;--space-md:16px;--space-lg:28px;--space-xl:48px;--space-2xl:112px;
+  --radius:20px;--radius-lg:40px;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:20px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;font-style:normal;line-height:1;margin:0;letter-spacing:-.035em;overflow-wrap:anywhere;min-width:0}
+h1{font-size:clamp(2.8rem,8vw,6.4rem)}
+h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+h3{font-size:1.7rem;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--color-lilac-deep);outline-offset:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--space-lg)}
+.muted{color:var(--color-muted)}
+.accent{color:var(--color-lilac-deep)}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--color-paper) 88%,transparent);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.brand{font:800 1.5rem var(--font-body);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:var(--space-lg);align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+.nav a:hover{color:var(--color-lilac-deep)}
+.navbtn{background:var(--color-green);color:var(--color-paper);padding:10px 20px;border-radius:999px}
+.nav a.navbtn:hover{color:var(--color-paper)}
+.nav{gap:14px}
+@media (max-width:620px){.nav a:not(.navbtn){display:none}}
+
+.hero{padding-block:var(--space-xl)}
+.hero h1{max-width:13ch}
+.hero .kicker{font-size:1.05rem;font-weight:800;color:var(--color-lilac-deep);margin:0 0 var(--space-md);max-width:none}
+.hero p{font-size:1.5rem;color:var(--color-muted);max-width:32ch;margin-top:var(--space-lg)}
+.duo{margin-top:var(--space-xl);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-card)}
+.duo svg{display:block;width:100%;height:auto}
+.duo-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:620px){.duo-btns{grid-template-columns:minmax(0,1fr)}}
+.pick{border:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(20px,3vw,34px);transition:filter .18s var(--ease-out)}
+.pick b{display:block;font:800 clamp(1.4rem,3vw,2.2rem)/1.05 var(--font-display);letter-spacing:-.03em}
+.pick b::after{content:" →"}
+.pick span{display:block;margin-top:8px;opacity:.8}
+.pick.need{background:var(--color-ink);color:var(--color-yellow)}
+.pick.give{background:var(--color-lilac-deep);color:var(--color-card)}
+.pick:hover{filter:brightness(1.12)}
+.d-in{fill:var(--color-yellow)}.d-out{fill:var(--color-lilac)}.d-floor{fill:var(--color-wait)}.d-ground{fill:var(--color-green-soft)}
+.d-white{fill:var(--color-card)}.d-sky{fill:var(--color-lilac)}.d-sun{fill:var(--color-wait)}.d-dark,.d-ink{fill:var(--color-ink)}
+.d-chair{fill:var(--color-green)}.d-chair2{fill:var(--color-ink)}.d-grey{fill:var(--color-line)}.d-skin{fill:var(--color-skin)}.d-skin2{fill:var(--color-skin-2)}
+.d-lilac{fill:var(--color-lilac-deep)}.d-cup{fill:none;stroke:var(--color-card);stroke-width:5}
+.d-pot{fill:var(--color-alert)}.d-leaf{fill:var(--color-ok)}.d-bread{fill:var(--color-wait)}
+.d-door{fill:var(--color-green)}.d-door2{fill:var(--color-ink);opacity:.35}
+.d-trunk{fill:var(--color-ink)}.d-tree{fill:var(--color-ok)}.d-tree2{fill:var(--color-green)}
+.d-hair{fill:var(--color-ink)}.d-green{fill:var(--color-green)}
+.d-arm{fill:none;stroke:var(--color-green);stroke-width:26;stroke-linecap:round}
+.d-strap{fill:none;stroke:var(--color-ink);stroke-width:5}
+.d-knock{fill:none;stroke:var(--color-ink);stroke-width:7;stroke-linecap:round}
+#demo{padding-bottom:var(--space-2xl)}
+.scene{background:var(--color-lilac);border-radius:var(--radius-lg);padding:clamp(14px,2.4vw,28px);position:relative}
+.scene svg{display:block;width:100%;height:auto;margin:var(--space-md) 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{white-space:nowrap;border:2px solid transparent;background:var(--color-card);padding:14px 26px;border-radius:999px;font-weight:700;font-size:1.1rem;transition:background .18s var(--ease-out),border-color .18s var(--ease-out),color .18s var(--ease-out)}
+.chip:hover{border-color:var(--color-green)}
+.chip[aria-pressed="true"]{background:var(--color-green);color:var(--color-paper)}
+.caption{background:var(--color-card);border-radius:28px;padding:clamp(18px,2.6vw,30px) clamp(20px,3vw,36px);display:flex;gap:20px;align-items:center;min-height:110px}
+.caption p{font:800 clamp(1.25rem,2.5vw,1.9rem)/1.2 var(--font-display);letter-spacing:-.02em;flex:1}
+.caption button{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:var(--color-green);color:var(--color-paper);font-size:1.7rem;transition:transform .18s var(--ease-out)}
+.caption button:hover{transform:translateX(4px)}
+.pips{display:flex;gap:8px;flex:none}
+.pips i{width:12px;height:12px;border-radius:50%;background:var(--color-line)}
+.pips i.on{background:var(--color-green)}
+@media (max-width:600px){.pips{display:none}.caption button{width:54px;height:54px}}
+
+/* scene marks */
+.s-ground{fill:var(--color-green-soft)}
+.s-win,.s-sun0{fill:var(--color-yellow)}
+.s-sun{fill:var(--color-wait);transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease-out),fill .5s var(--ease-out)}
+.scene[data-sky="hot"] .s-sun{fill:var(--color-alert);transform:scale(1.5)}
+.s-vest{fill:var(--color-wait)}
+.s-mad{transition:opacity .3s var(--ease-out)}
+.scene[data-ring="alert"] .s-mad{opacity:0}
+.badge{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.badge circle:first-child{fill:var(--color-wait)}
+.b-ok circle:first-child{fill:var(--color-ok)}.b-alert circle:first-child{fill:var(--color-alert)}
+.b-dot{fill:var(--color-card)}.b-wait .b-dot{fill:var(--color-ink)}
+.b-mark{fill:none;stroke:var(--color-card);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.scene[data-ring="wait"] .b-wait,.scene[data-ring="ok"] .b-ok,.scene[data-ring="alert"] .b-alert{opacity:1;transform:none}
+.walker{transition:transform .9s var(--ease-out)}
+#g-lea.go{transform:translateX(178px)}
+#g-paul.go{transform:translateX(-176px)}
+#g-city.go{transform:translateX(-440px)}
+.tagbg{fill:var(--color-card)}
+.tagtx{font:700 22px var(--font-body);fill:var(--color-ink);text-anchor:middle}
+
+section{padding:0 0 var(--space-2xl)}
+.lead{margin-bottom:var(--space-lg)}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:var(--space-lg)}
+.kind{background:var(--color-green-soft);border-radius:var(--radius-lg);padding:clamp(18px,2.4vw,28px);display:grid;gap:14px;align-content:start}
+.kind:nth-child(3n+2){background:var(--color-lilac)}
+.kind:nth-child(3n){background:var(--color-yellow)}
+.kind svg{width:88px;height:88px;display:block}
+.kind b{font:800 1.15rem/1.15 var(--font-display);letter-spacing:-.02em}
+.i-line{fill:none;stroke:var(--color-ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.i-line.w{stroke:var(--color-card)}.i-line.g{stroke:var(--color-ok);stroke-width:5}
+.incl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:var(--space-lg)}
+.incl span{background:var(--color-green-soft);border-radius:999px;padding:12px 22px;font-weight:600;white-space:nowrap}
+.incl span:nth-child(3n+2){background:var(--color-lilac)}
+.incl span:nth-child(3n){background:var(--color-yellow)}
+.row-h{font-weight:800;font-size:1rem;margin:0 0 10px}
+.incl.next span,.incl.next span:nth-child(n){background:transparent;border:2px dashed var(--color-line);color:var(--color-muted)}
+.plan.soon{border-style:dashed;color:var(--color-muted)}
+.plan.soon .amount,.plan.soon h3{color:var(--color-muted)}
+.badge-soon{align-self:flex-start;background:var(--color-lilac);color:var(--color-ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.bill{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--color-card);border:2px solid var(--color-line);border-radius:999px;padding:6px;margin:var(--space-lg) 0 var(--space-sm)}
+.bill button{border:0;background:transparent;border-radius:999px;padding:12px 22px;font-weight:700;white-space:nowrap;transition:background .18s var(--ease-out),color .18s var(--ease-out)}
+.bill button:hover{background:var(--color-green-soft)}
+.bill button[aria-pressed="true"]{background:var(--color-green);color:var(--color-paper)}
+.org{display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;justify-content:space-between;border:2px solid var(--color-line);border-radius:var(--radius-lg);padding:clamp(18px,2.6vw,30px);margin-top:12px}
+.org p{max-width:48ch}
+.org .cta{align-self:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--color-card);border:2px solid var(--color-line);border-radius:var(--radius-lg);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:var(--space-md)}
+.plan.main{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
+.amount{font:800 clamp(3rem,6vw,4.6rem)/1 var(--font-display);letter-spacing:-.04em}
+.amount span{font:400 1.1rem var(--font-body);letter-spacing:0;opacity:.8}
+.amount.small{font-size:1.7rem;letter-spacing:-.02em;color:var(--color-lilac-deep)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--color-ok);border-bottom:3px solid var(--color-ok);transform:rotate(-45deg)}
+.cta{align-self:flex-start;border:0;background:var(--color-yellow);color:var(--color-ink);padding:16px 28px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .18s var(--ease-out)}
+.cta.alt{background:var(--color-green);color:var(--color-paper)}
+.cta:hover{transform:translateY(-2px)}
+.sides{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-bottom:var(--space-lg)}
+@media (max-width:900px){.sides{grid-template-columns:minmax(0,1fr)}}
+.side{border-radius:var(--radius-lg);padding:clamp(16px,2.4vw,28px);margin-bottom:var(--space-lg)}
+.side[hidden]{display:none}
+#sides{margin-top:0;margin-bottom:var(--space-md);border-radius:34px}
+.side.need{background:var(--color-yellow)}.side.give{background:var(--color-lilac)}
+.side-h{font:800 1.1rem var(--font-display);letter-spacing:-.01em;margin-bottom:14px}
+.modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+@media (max-width:700px){.modes{grid-auto-flow:row}}
+.mode{text-align:left;background:var(--color-card);border:2px solid transparent;border-radius:var(--radius);padding:20px 22px;transition:border-color .18s var(--ease-out),background .18s var(--ease-out)}
+.mode b{display:block;font:800 1.3rem/1.1 var(--font-display);letter-spacing:-.02em}
+.mode span{display:block;color:var(--color-muted);font-size:.9rem;margin-top:6px}
+.mode:hover{border-color:var(--color-green)}
+.mode[aria-pressed="true"]{background:var(--color-green);border-color:var(--color-green);color:var(--color-paper)}
+.mode[aria-pressed="true"] span{color:inherit;opacity:.8}
+.apply{background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:clamp(22px,4vw,48px);display:grid;gap:var(--space-lg);max-width:860px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--space-md);min-width:0}
+fieldset[hidden],.apply[hidden],.done[hidden]{display:none}
+legend{font:800 1.5rem/1.1 var(--font-display);letter-spacing:-.02em;padding:0;margin-bottom:var(--space-md)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-md)}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:8px;font-weight:700;font-size:1rem}
+input:not([type=checkbox]),select{font:inherit;color:inherit;padding:14px 16px;border:2px solid var(--color-line);border-radius:14px;background:var(--color-paper);width:100%;min-width:0;transition:border-color .18s var(--ease-out)}
+input:not([type=checkbox]):hover,select:hover{border-color:var(--color-muted)}
+input:not([type=checkbox]):focus,select:focus{border-color:var(--color-green);outline:none}
+input::placeholder{color:var(--color-muted);opacity:.7}
+.q{font-weight:700;font-size:.95rem;margin-top:var(--space-sm)}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:1rem}
+.tick input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--color-green)}
+.pickrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pickrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.pickrow,.pickrow.three{grid-template-columns:minmax(0,1fr)}}
+.pickrow label{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--color-line);border-radius:var(--radius);padding:18px;font-weight:400;cursor:pointer;transition:border-color .18s var(--ease-out),background .18s var(--ease-out)}
+.pickrow label:hover{border-color:var(--color-muted)}
+.pickrow label:has(input:checked){border-color:var(--color-green);background:var(--color-green-soft)}
+.pickrow input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--color-green)}
+.pickrow b{display:block;font:800 1.2rem/1.1 var(--font-display);letter-spacing:-.02em}
+.pickrow small{display:block;color:var(--color-muted);font-size:.9rem;margin-top:4px}
+.pickrow small[id]{color:var(--color-ink);font-weight:700;font-size:1rem}
+.total{font:800 1.3rem/1.2 var(--font-display);letter-spacing:-.02em;background:var(--color-yellow);border-radius:14px;padding:16px 18px}
+.consent{background:var(--color-green-soft);border-radius:14px;padding:16px 18px}
+.send{justify-self:start;border:0;background:var(--color-green);color:var(--color-paper);font-weight:700;font-size:1.15rem;padding:18px 34px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--ease-out)}
+.send:hover{transform:translateY(-2px)}
+.send:active{transform:none}
+.fine{color:var(--color-muted);font-size:.9rem}
+.done{background:var(--color-green);color:var(--color-paper);border-radius:var(--radius-lg);padding:clamp(24px,5vw,56px);max-width:860px}
+.done h3{font-size:clamp(2rem,4.4vw,3.2rem)}
+.done ol{margin:var(--space-lg) 0;padding-left:1.2em;display:grid;gap:10px;font-size:1.15rem}
+.again{border:0;background:var(--color-card);color:var(--color-ink);font-weight:700;padding:14px 26px;border-radius:999px;white-space:nowrap}
+.talk{font-size:1.15rem;margin-bottom:var(--space-lg);max-width:44ch}
+.talk b{white-space:nowrap}
+.opt{font-weight:400;color:var(--color-muted)}
+.sizebtn{border:2px solid var(--color-green);background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px;white-space:nowrap}
+.navbtn{font-size:16px!important}
+.sizebtn[aria-pressed="true"]{background:var(--color-green);color:var(--color-paper)}
+body.big{font-size:24px}
+.later{border-top:2px solid var(--color-ink);padding-top:var(--space-md);max-width:60ch}
+.later p{color:var(--color-muted);margin-top:var(--space-sm)}
+
+footer{border-top:1px solid var(--color-line);padding:var(--space-lg) 0 var(--space-xl);font-size:.9rem;color:var(--color-muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:1ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Toc Toc home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="3" width="18" height="24" rx="3" fill="oklch(37% .062 165)"/><circle cx="19.5" cy="15.5" r="1.7" fill="oklch(93% .08 100)"/></svg>
+      toc toc
+    </a>
+    <nav class="nav" aria-label="Main">
+      <button class="sizebtn" id="size" aria-pressed="false">Larger text</button>
+      <a href="#price">Pricing</a>
+      <a class="navbtn" href="#apply">Sign up</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">The community-based health and well-being network</p>
+  <h1>When it matters, a neighbour <span class="accent">knocks.</span></h1>
+  <p>One subscription. One neighbour you know, for check-ins, groceries, lifts and small fixes.</p>
+  <div class="duo">
+    <svg viewBox="0 0 1000 440" role="img" aria-label="Left: an older woman at home. Right: a neighbour knocking at her door.">
+      <rect class="d-in" x="0" y="0" width="500" height="440"/>
+      <rect class="d-out" x="500" y="0" width="500" height="440"/>
+      <rect class="d-floor" x="0" y="392" width="500" height="48"/>
+      <rect class="d-ground" x="500" y="392" width="500" height="48"/>
+
+      <!-- inside -->
+      <rect class="d-white" x="56" y="78" width="130" height="150" rx="10"/>
+      <rect class="d-sky" x="66" y="88" width="50" height="62" rx="4"/><rect class="d-sky" x="126" y="88" width="50" height="62" rx="4"/><rect class="d-sky" x="66" y="158" width="50" height="60" rx="4"/><rect class="d-sky" x="126" y="158" width="50" height="60" rx="4"/>
+      <circle class="d-sun" cx="150" cy="112" r="15"/>
+      <rect class="d-dark" x="392" y="96" width="5" height="296"/><path class="d-white" d="M362 96h66l-12-46h-42z"/>
+      <rect class="d-chair" x="196" y="196" width="164" height="196" rx="34"/>
+      <rect class="d-chair2" x="180" y="290" width="40" height="102" rx="18"/><rect class="d-chair2" x="336" y="290" width="40" height="102" rx="18"/>
+      <circle class="d-grey" cx="278" cy="160" r="38"/><circle class="d-grey" cx="304" cy="128" r="17"/>
+      <circle class="d-skin" cx="278" cy="170" r="31"/>
+      <rect class="d-lilac" x="232" y="208" width="92" height="118" rx="30"/>
+      <rect class="d-ink" x="232" y="300" width="112" height="34" rx="17"/><rect class="d-ink" x="312" y="300" width="32" height="92" rx="14"/><rect class="d-ink" x="270" y="300" width="32" height="92" rx="14"/>
+      <rect class="d-white" x="246" y="262" width="34" height="26" rx="6"/><path class="d-cup" d="M280 268h8a6 6 0 0 1 0 12h-8"/>
+      <path class="d-pot" d="M84 392l-8-52h56l-8 52z"/><ellipse class="d-leaf" cx="92" cy="316" rx="14" ry="30" transform="rotate(-18 92 316)"/><ellipse class="d-leaf" cx="118" cy="312" rx="14" ry="32" transform="rotate(16 118 312)"/><ellipse class="d-leaf" cx="104" cy="300" rx="12" ry="30"/>
+
+      <!-- door -->
+      <rect class="d-ink" x="440" y="84" width="120" height="308" rx="8"/>
+      <rect class="d-door" x="452" y="96" width="96" height="296" rx="4"/>
+      <rect class="d-door2" x="466" y="114" width="68" height="100" rx="4"/><rect class="d-door2" x="466" y="234" width="68" height="124" rx="4"/>
+      <circle class="d-sun" cx="532" cy="252" r="7"/>
+
+      <!-- outside -->
+      <rect class="d-trunk" x="878" y="250" width="16" height="142"/><circle class="d-tree" cx="886" cy="206" r="70"/><circle class="d-tree2" cx="846" cy="246" r="42"/>
+      <circle class="d-white" cx="760" cy="82" r="30"/><circle class="d-white" cx="800" cy="92" r="24"/><circle class="d-white" cx="726" cy="94" r="20"/>
+      <path class="d-knock" d="M588 132l14-18M604 150l24-10M580 116l2-22"/>
+      <circle class="d-hair" cx="672" cy="150" r="35"/>
+      <circle class="d-skin2" cx="672" cy="160" r="30"/>
+      <rect class="d-green" x="632" y="198" width="80" height="128" rx="30"/>
+      <path class="d-arm" d="M644 226 590 178"/><circle class="d-skin2" cx="586" cy="174" r="15"/>
+      <rect class="d-ink" x="640" y="310" width="30" height="82" rx="13"/><rect class="d-ink" x="676" y="310" width="30" height="82" rx="13"/>
+      <path class="d-strap" d="M704 232c34 10 40 34 38 62"/>
+      <rect class="d-white" x="712" y="286" width="62" height="74" rx="8"/><ellipse class="d-leaf" cx="734" cy="282" rx="9" ry="20" transform="rotate(-14 734 282)"/><ellipse class="d-bread" cx="756" cy="280" rx="9" ry="22" transform="rotate(12 756 280)"/>
+    </svg>
+    <div class="duo-btns">
+      <button class="pick need" data-go="self"><b>I need a neighbour</b><span>For yourself or someone in your family</span></button>
+      <button class="pick give" data-go="helper"><b>Earn as a neighbour</b><span>Paid per visit, in your own street</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="demo">
+  <div class="scene" id="scene" data-ring="">
+    <div class="chips" role="group" aria-label="See what happens" id="chips"></div>
+    <svg viewBox="0 0 1000 470" role="img" aria-label="A street: Lea's house, Madeleine's house in the middle, Paul's house">
+      <circle class="s-sun" cx="884" cy="74" r="34"/>
+      <circle class="d-white" cx="150" cy="70" r="26"/><circle class="d-white" cx="186" cy="80" r="20"/><circle class="d-white" cx="120" cy="82" r="18"/>
+      <rect class="s-ground" x="-40" y="384" width="1080" height="120"/>
+
+      <!-- Lea's house -->
+      <rect class="d-white" x="60" y="252" width="150" height="132" rx="8"/><path class="d-green" d="M44 262 135 186l91 76z"/>
+      <rect class="d-lilac" x="118" y="316" width="34" height="68" rx="6"/><rect class="s-win" x="74" y="282" width="30" height="30" rx="5"/><rect class="s-win" x="166" y="282" width="30" height="30" rx="5"/>
+
+      <!-- Paul's house -->
+      <rect class="d-white" x="790" y="252" width="150" height="132" rx="8"/><path class="d-lilac" d="M774 262 865 186l91 76z"/>
+      <rect class="d-green" x="848" y="316" width="34" height="68" rx="6"/><rect class="s-win" x="804" y="282" width="30" height="30" rx="5"/><rect class="s-win" x="896" y="282" width="30" height="30" rx="5"/>
+
+      <!-- Madeleine's house -->
+      <rect class="d-green" x="566" y="126" width="26" height="60" rx="4"/>
+      <rect class="d-white" x="392" y="206" width="216" height="178" rx="10"/><path class="d-ink" d="M368 218 500 110l132 108z"/>
+      <rect class="d-ink" x="470" y="288" width="60" height="96" rx="6"/><rect class="d-door" x="476" y="294" width="48" height="90" rx="4"/><circle class="s-sun0" cx="514" cy="342" r="4"/>
+      <rect class="s-win" x="410" y="244" width="44" height="50" rx="6"/>
+      <rect class="s-win" x="546" y="244" width="48" height="56" rx="6"/>
+      <g class="s-mad"><circle class="d-grey" cx="570" cy="268" r="15"/><circle class="d-grey" cx="581" cy="256" r="7"/><circle class="d-skin" cx="570" cy="273" r="12"/><rect class="d-lilac" x="553" y="286" width="34" height="14" rx="6"/></g>
+
+      <g class="badge b-wait"><circle cx="500" cy="62" r="36"/><circle class="b-dot" cx="484" cy="62" r="5"/><circle class="b-dot" cx="500" cy="62" r="5"/><circle class="b-dot" cx="516" cy="62" r="5"/></g>
+      <g class="badge b-ok"><circle cx="500" cy="62" r="36"/><path class="b-mark" d="M484 63l11 11 21-23"/></g>
+      <g class="badge b-alert"><circle cx="500" cy="62" r="36"/><path class="b-mark" d="M500 44v22"/><circle class="b-dot" cx="500" cy="79" r="4"/></g>
+
+      <ellipse class="d-tree" cx="318" cy="384" rx="40" ry="26"/><ellipse class="d-tree2" cx="352" cy="386" rx="26" ry="18"/>
+      <ellipse class="d-tree" cx="690" cy="384" rx="36" ry="24"/><ellipse class="d-tree2" cx="658" cy="386" rx="24" ry="16"/>
+
+      <rect class="tagbg" x="56" y="404" width="160" height="44" rx="22"/><text class="tagtx" x="136" y="433">Lea · 2 min</text>
+      <rect class="tagbg" x="394" y="404" width="212" height="44" rx="22"/><text class="tagtx" x="500" y="433">Madeleine, 82</text>
+      <rect class="tagbg" x="784" y="404" width="164" height="44" rx="22"/><text class="tagtx" x="866" y="433">Paul · 4 min</text>
+
+      <g class="walker" id="g-lea">
+        <circle class="d-hair" cx="256" cy="262" r="25"/><circle class="d-hair" cx="276" cy="244" r="11"/><circle class="d-skin" cx="256" cy="270" r="21"/>
+        <rect class="d-green" x="229" y="296" width="54" height="70" rx="22"/><rect class="d-ink" x="235" y="354" width="18" height="30" rx="8"/><rect class="d-ink" x="259" y="354" width="18" height="30" rx="8"/>
+      </g>
+      <g class="walker" id="g-paul">
+        <circle class="d-hair" cx="744" cy="260" r="23"/><circle class="d-skin2" cx="744" cy="270" r="21"/>
+        <rect class="d-lilac" x="717" y="296" width="54" height="70" rx="22"/><rect class="d-ink" x="723" y="354" width="18" height="30" rx="8"/><rect class="d-ink" x="747" y="354" width="18" height="30" rx="8"/>
+      </g>
+      <g class="walker" id="g-city">
+        <circle class="d-hair" cx="1080" cy="260" r="23"/><circle class="d-skin" cx="1080" cy="270" r="21"/>
+        <rect class="d-ink" x="1053" y="296" width="54" height="70" rx="22"/><rect class="s-vest" x="1053" y="318" width="54" height="12"/><rect class="d-ink" x="1059" y="354" width="18" height="30" rx="8"/><rect class="d-ink" x="1083" y="354" width="18" height="30" rx="8"/>
+      </g>
+    </svg>
+    <div class="caption">
+      <p id="cap" aria-live="polite">Madeleine lives alone. Lea and Paul are her neighbours.</p>
+      <button id="next" aria-label="Next">→</button>
+    </div>
+  </div>
+</div>
+
+<section id="price">
+  <div class="wrap">
+    <h2 class="lead">One subscription. Many kinds of help.</h2>
+    <div class="kinds">
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="d-green" x="18" y="8" width="28" height="48" rx="3"/><circle class="d-sun" cx="40" cy="34" r="2.6"/><path class="i-line" d="M52 16l5-6M54 24l8-3"/></svg><b>Weekly knock</b></div>
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="d-sun" cx="22" cy="22" r="12"/><rect class="d-white" x="38" y="12" width="9" height="32" rx="4.5"/><circle class="d-pot" cx="42.5" cy="48" r="8"/><rect class="d-pot" x="40.7" y="26" width="3.6" height="20"/></svg><b>Heat and cold alerts</b></div>
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="d-leaf" cx="25" cy="22" rx="6" ry="13" transform="rotate(-16 25 22)"/><ellipse class="d-bread" cx="39" cy="21" rx="6" ry="14" transform="rotate(14 39 21)"/><path class="d-green" d="M10 28h44l-5 27H15z"/><path class="i-line w" d="M22 36v12M32 36v12M42 36v12"/></svg><b>Groceries</b></div>
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="d-lilac" x="23" y="8" width="18" height="9" rx="2.5"/><rect class="d-white" x="18" y="18" width="28" height="38" rx="6"/><path class="i-line g" d="M32 28v16M24 36h16"/></svg><b>Pharmacy runs</b></div>
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="d-white" x="8" y="16" width="48" height="34" rx="5"/><path class="i-line" d="M10 19l22 17 22-17"/><rect class="d-pot" x="42" y="38" width="9" height="8" rx="1.5"/></svg><b>Post and letters</b></div>
+      <div class="kind"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="d-green" x="26" y="8" width="12" height="6" rx="2"/><rect class="d-green" x="12" y="14" width="40" height="7" rx="3.5"/><path class="d-ink" d="M16 24h32l-3 32H19z"/><path class="i-line w" d="M26 31l1 18M32 31v18M38 31l-1 18"/></svg><b>Taking the rubbish out</b></div>
+    </div>
+    <div class="bill" role="group" aria-label="How you pay" id="bill">
+      <button data-bill="m" aria-pressed="true">Monthly</button>
+      <button data-bill="w" aria-pressed="false">Weekly</button>
+      <button data-bill="p" aria-pressed="false">Pay as you go</button>
+    </div>
+    <p class="fine" id="bill-note" style="margin-bottom:var(--space-md)">Best value. Cancel any month.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Knock</h3>
+        <p class="amount">25 €<span> a month</span></p>
+        <ul><li>A knock every week</li><li>A visit within hours of any alert</li><li>A message to the family each time</li></ul>
+        <a class="cta alt" href="#apply" data-plan="0">Choose Knock</a>
+      </article>
+      <article class="plan main">
+        <h3>Everyday</h3>
+        <p class="amount">59 €<span> a month</span></p>
+        <ul><li>Everything in Knock</li><li>Four errands a month: groceries, pharmacy, post</li><li>Rubbish taken out on visit days</li></ul>
+        <a class="cta" href="#apply" data-plan="1">Choose Everyday</a>
+      </article>
+      
+    </div>
+          </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <h2 class="lead">Sign up.</h2>
+    <p class="talk">Prefer to talk? Call <b>01 00 00 00 00</b>.</p>
+    <div class="bill" role="group" aria-label="What would you like to do" id="sides">
+      <button data-side="need" aria-pressed="true">I need a neighbour</button>
+      <button data-side="earn" aria-pressed="false">Earn as a neighbour</button>
+    </div>
+    <div class="side need" id="sub-need">
+      <p class="side-h">Who is signing up?</p>
+      <div class="modes">
+        <button class="mode" data-mode="self" aria-pressed="true"><b>Myself</b><span>I can use a laptop or tablet</span></button>
+        <button class="mode" data-mode="relative" aria-pressed="false"><b>A relative</b><span>For my mother, my grandfather</span></button>
+        <button class="mode" data-mode="centre" aria-pressed="false"><b>A verified centre</b><span>Pharmacy, hospital, doctor</span></button>
+      </div>
+    </div>
+
+    <form class="apply" id="form">
+      <fieldset data-for="relative">
+        <legend>About you</legend>
+        <div class="row"><label>Your name<input name="r_name" required autocomplete="name"></label><label>Your phone<input name="r_phone" type="tel" required autocomplete="tel"></label></div>
+        <label>You are their<select name="r_rel"><option>Daughter or son</option><option>Grandchild</option><option>Other relative</option><option>Friend</option></select></label>
+      </fieldset>
+
+      <fieldset data-for="centre">
+        <legend>Your centre</legend>
+        <div class="row"><label>Type<select name="c_type"><option>Pharmacy</option><option>Hospital</option><option>Doctor's practice</option><option>Town hall</option></select></label><label>Centre code<input name="c_code" required placeholder="given to verified centres"></label></div>
+        <label class="tick"><input type="checkbox" name="c_id" required><span>I checked this person's identity in person.</span></label>
+      </fieldset>
+
+      <fieldset data-for="self relative centre">
+        <legend id="who-legend">About you</legend>
+        <div class="row"><label>First name<input name="first" required></label><label>Last name<input name="last" required></label></div>
+        <label>Address<input name="addr" required></label>
+        <div class="row"><label>Phone<input name="phone" type="tel" required></label><label>Best way to reach<select name="reach"><option>Landline call</option><option>SMS</option><option>Smartphone</option></select></label></div>
+        <p class="q">Getting around</p>
+        <label class="tick"><input type="checkbox" name="m1"><span>Stairs are difficult</span></label>
+        <label class="tick"><input type="checkbox" name="m2"><span>Uses a walker or wheelchair</span></label>
+        <label class="tick"><input type="checkbox" name="m3"><span>Rarely leaves home</span></label>
+      </fieldset>
+
+      <fieldset data-for="helper">
+        <legend>About you</legend>
+        <div class="row"><label>First name<input name="h_first" required></label><label>Last name<input name="h_last" required></label></div>
+        <div class="row"><label>Address<input name="h_addr" required></label><label>Phone<input name="h_phone" type="tel" required></label></div>
+        <p class="q">When can you knock?</p>
+        <label class="tick"><input type="checkbox" name="h1"><span>Mornings</span></label>
+        <label class="tick"><input type="checkbox" name="h2"><span>Evenings</span></label>
+        <label class="tick"><input type="checkbox" name="h3"><span>Weekends</span></label>
+      </fieldset>
+
+      <fieldset data-for="self relative centre">
+        <legend>Choose a plan</legend>
+        <div class="pickrow">
+          <label><input type="radio" name="plan" value="0" checked><span><b>Knock</b><small id="pl0"></small><small>Weekly knock, alert visits, a message to the family</small></span></label>
+          <label><input type="radio" name="plan" value="1"><span><b>Everyday</b><small id="pl1"></small><small>Knock, plus errands and the rubbish taken out</small></span></label>
+        </div>
+        <label>How you pay<select name="bill" id="f-bill"><option value="m">Monthly</option><option value="w">Weekly</option><option value="p">Pay as you go</option></select></label>
+        <div id="f-errands" hidden>
+          <p class="q">Which errands do you need?</p>
+          <label class="tick"><input type="checkbox" name="e1" checked><span>Groceries</span></label>
+          <label class="tick"><input type="checkbox" name="e2"><span>Pharmacy runs</span></label>
+          <label class="tick"><input type="checkbox" name="e3"><span>Post and letters</span></label>
+          <p class="fine">You can change this any time by phone.</p>
+        </div>
+      </fieldset>
+
+      <fieldset data-for="self relative centre">
+        <legend>Payment</legend>
+        <div class="pickrow three">
+          <label><input type="radio" name="pay" value="Card" checked><span><b>Card</b></span></label>
+          <label><input type="radio" name="pay" value="Direct debit"><span><b>Direct debit</b></span></label>
+          <label><input type="radio" name="pay" value="Paper invoice"><span><b>Paper invoice</b></span></label>
+        </div>
+        <p class="fine">Nothing is charged before the first visit. Payment details are entered later on a secure page, never here.</p>
+        <p class="total" id="f-total"></p>
+      </fieldset>
+
+      
+      <label class="tick consent"><input type="checkbox" name="consent" required><span id="consent-text"></span></label>
+      <button class="send" type="submit" id="send">Sign me up</button>
+      <p class="fine">Demo. Nothing you type is saved or sent.</p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <h3 id="done-title"></h3>
+      <ol id="done-steps"></ol>
+      <button class="again" id="again">Start over</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Toc Toc · concept · pilot prices · people and phone number are fictional · nothing is saved</span>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const idle={cap:'Madeleine lives alone. Lea and Paul are her neighbours.'};
+const stories={
+  heat:{chip:'Heatwave',steps:[
+    {cap:'08:00 · Heat alert. 38 °C today.',ring:'wait',sky:'hot'},
+    {cap:'Lea gets a message and walks over.',ring:'wait',lea:'on',sky:'hot'},
+    {cap:'09:40 · Seen, all fine. Her daughter in Lyon is told.',ring:'ok',lea:'done',sky:'hot'}]},
+  silent:{chip:'Silent morning',steps:[
+    {cap:'09:00 · Madeleine doesn\'t answer her daily call.',ring:'wait'},
+    {cap:'Paul, four minutes away, walks over.',ring:'wait',paul:'on'},
+    {cap:'Her phone was unplugged. All fine.',ring:'ok',paul:'done'}]},
+  noanswer:{chip:'Nobody answers',steps:[
+    {cap:'Lea knocks. Nobody answers.',ring:'alert',lea:'fail'},
+    {cap:'Paul tries too. The town hall phones her daughter.',ring:'alert',lea:'fail',paul:'fail',city:'on'},
+    {cap:'City staff go to the door. If needed, they call 112.',ring:'alert',lea:'fail',paul:'fail',city:'done'}]},
+  help:{chip:'Groceries',steps:[
+    {cap:'Madeleine needs groceries. She phones Toc Toc.',ring:''},
+    {cap:'Lea takes the job: "I\'ll pass by the market at four."',ring:'wait',lea:'on'},
+    {cap:'Delivered. Both confirm. See you Thursday.',ring:'ok',lea:'done'}]}
+};
+let cur=null,i=-1;
+function draw(s){
+  const sc=$('#scene');sc.dataset.ring=s.ring||'';sc.dataset.sky=s.sky||'';
+  $('#cap').textContent=s.cap;
+  ['lea','paul','city'].forEach(k=>$('#g-'+k).classList.toggle('go',!!s[k]));
+}
+function play(id){cur=id;i=0;document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===id)));draw(stories[id].steps[0])}
+function next(){
+  if(!cur){play('heat');return}
+  const st=stories[cur].steps;
+  if(i<st.length-1){i++;draw(st[i])}
+  else{const ids=Object.keys(stories);play(ids[(ids.indexOf(cur)+1)%ids.length])}
+}
+$('#chips').innerHTML=Object.entries(stories).map(([id,s])=>`<button class="chip" data-id="${id}" aria-pressed="false">${s.chip}</button>`).join('');
+document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>play(c.dataset.id)));
+$('#next').addEventListener('click',next);
+const modes={
+  self:{legend:'About you',consent:'I agree that my two neighbours may hold my name, address and phone number. No health details are stored.',send:'Sign me up',title:'Welcome. Here is what happens next.',steps:['We phone you to confirm, and agree the price before anything starts.','You meet two neighbours who live a short walk away.','One of them knocks every week, and whenever it matters.']},
+  relative:{legend:'About your relative',consent:'They know about this. Toc Toc will phone them first, and nothing starts without their yes.',send:'Suggest my relative',title:'Thank you. Here is what happens next.',steps:['We phone your relative and ask them directly.','If they say yes, they meet two neighbours nearby.','You get a short message after each visit.']},
+  centre:{legend:'About the resident',consent:'They signed the consent form at the counter.',send:'Register resident',title:'Registered. Here is what happens next.',steps:['The town hall coordinator confirms by phone.','Two neighbours are introduced in person.','Your centre can flag it if they stop coming by.']},
+  helper:{legend:'About you',consent:'I agree to an identity check and the neighbour charter: no cash, no keys, visits at the door.',send:'Apply',title:'Thank you. Here is what happens next.',steps:['We check your identity.','A 15-minute online introduction.','You are introduced to one or two people near you, and paid for every visit.']}
+};
+let mode='self';
+const sideOf={self:'need',relative:'need',centre:'need',helper:'earn'};let lastNeed='self';
+function setMode(m){
+  mode=m;const side=sideOf[m];if(side==='need')lastNeed=m;
+  document.querySelectorAll('#sides button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===side)));
+  $('#sub-need').hidden=side!=='need';
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+  document.querySelectorAll('#form fieldset').forEach(f=>{const on=f.dataset.for.split(' ').includes(m);f.hidden=!on;f.disabled=!on});
+  $('#who-legend').textContent=modes[m].legend;$('#consent-text').textContent=modes[m].consent;$('#send').textContent=modes[m].send;
+  $('#form').hidden=false;$('#done').hidden=true;
+}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('#sides button').forEach(b=>b.addEventListener('click',()=>setMode({need:lastNeed,earn:'helper'}[b.dataset.side])));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('#done-title').textContent=modes[mode].title;
+  $('#done-steps').innerHTML=(mode==='helper'?[]:['Your choice: '+$('#f-total').textContent+'. Nothing is charged before the first visit.']).concat(modes[mode].steps).map(x=>`<li>${x}</li>`).join('');
+  $('#form').hidden=true;$('#done').hidden=false;$('#done').focus();$('#done').scrollIntoView({block:'center'});
+});
+$('#again').addEventListener('click',()=>{$('#form').reset();setMode(mode);setBill('m')});
+setMode('self');
+const bills={m:{note:'Best value. Cancel any month.',p:[['25 €',' a month'],['59 €',' a month']]},w:{note:'No commitment. Stop any week.',p:[['7 €',' a week'],['16 €',' a week']]},p:{note:'No subscription. Pay only for what you use.',p:[['6 €',' per knock'],['9 €',' per errand']]}};
+function refreshPlan(){const f=$('#form'),k=f.bill.value,n=+f.plan.value;[0,1].forEach(i=>{$('#pl'+i).textContent=bills[k].p[i][0]+bills[k].p[i][1]});$('#f-errands').hidden=n!==1;$('#f-total').textContent=(n?'Everyday':'Knock')+' · '+bills[k].p[n][0]+bills[k].p[n][1]+' · '+f.pay.value.toLowerCase()}
+function setBill(k){$('#f-bill').value=k;refreshPlan();document.querySelectorAll('#bill button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bill===k)));$('#bill-note').textContent=bills[k].note;document.querySelectorAll('.plan .amount').forEach((a,n)=>{a.innerHTML=bills[k].p[n][0]+'<span>'+bills[k].p[n][1]+'</span>'})}
+document.querySelectorAll('#bill button').forEach(b=>b.addEventListener('click',()=>setBill(b.dataset.bill)));
+$('#form').addEventListener('change',e=>{if(e.target.name==='bill')setBill(e.target.value);else refreshPlan()});
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{if(mode==='helper')setMode('self');$('#form').plan.value=a.dataset.plan;refreshPlan()}));
+refreshPlan();
+document.querySelectorAll('.pick,[data-go]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.go);$('#apply').scrollIntoView()}));
+$('#size').addEventListener('click',e=>{const on=document.body.classList.toggle('big');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Normal text':'Larger text'});
+draw(idle);
+</script>
+</body>
+</html>
